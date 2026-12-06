@@ -552,3 +552,362 @@ id,serial,field,old_value,new_value,changed_at,source,site
 33267,PCGPW1212154E9118,bulk_edit,"Warehouse·Ready for Deployment","Warehouse·Ready For Deployment","2026-11-28 04:32:46.76+00","Mining Ops Admin",madz
 33268,PCGPW1212154E9624,bulk_edit,"Warehouse·Ready for Deployment","Warehouse·Ready For Deployment","2026-11-28 04:32:46.762+00","Mining Ops Admin",madz
 33269,DGAH323BCJGJD0894,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-11-28 10:37:28.057+00","Mining Ops Admin",madz
+33270,OLTT323BCJEBD4208,location,"",Warehouse,"2026-11-29 03:18:36.883+00","Mining Ops Admin",madz
+33271,OLTT323BCJEBD4208,latest_status,"","For Diagnosis","2026-11-29 03:18:36.885+00","Mining Ops Admin",madz
+33272,KLKT329BCJGJD3013,location,Warehouse,10.15.6.1,"2026-11-29 03:18:36.889+00","Mining Ops Admin",madz
+33273,KLKT329BCJGJD3013,latest_status,"For Diagnosis",Deployed,"2026-11-29 03:18:36.891+00","Mining Ops Admin",madz
+33274,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-11-29 03:18:37.155+00","Mining Ops Admin",madz
+33275,JYZZEAABCJFBH0RF8,swap,26.6.2·Mining,"Warehouse 1 · For Diagnosis","2026-11-29 03:20:18.316+00","Mining Ops Admin",madz
+33276,JYZZEABBCJFBH0WA6,swap,"Warehouse 2·Ready For Deployment - Consolidated",26.6.2·Mining,"2026-11-29 03:20:18.317+00","Mining Ops Admin",madz
+33277,JYZZEAABCJEBB0JZE,swap,20.3.16·Mining,"Warehouse 1 · For Diagnosis","2026-11-29 03:20:18.318+00","Mining Ops Admin",madz
+33278,JYZZEAABCJFBH0YS6,swap,"Warehouse 2·Ready For Deployment - Consolidated",20.3.16·Mining,"2026-11-29 03:20:18.318+00","Mining Ops Admin",madz
+33279,JYZZEAABCJHJH03H8,swap,14.4.3·Mining,"Warehouse 1 · For Diagnosis","2026-11-29 03:20:18.319+00","Mining Ops Admin",madz
+33280,JYZZEAABCJFBH0R3B,swap,"Warehouse 2·Ready For Deployment - Consolidated",14.4.3·Mining,"2026-11-29 03:20:18.319+00","Mining Ops Admin",madz
+33281,AME31LC000P3DLC0A26QG2001,swap,18.10.14·Mining,"Warehouse 1 · For Diagnosis","2026-11-29 03:22:00.12+00","Mining Ops Admin",madz
+33282,AME31LC000MRULC0A26QC0103,swap,"Warehouse 2·Ready For Deployment",18.10.14·Mining,"2026-11-29 03:22:00.12+00","Mining Ops Admin",madz
+33283,AME31LC000P33ZC0A26QG1901,swap,19.4.2·Mining,"Warehouse 1 · For Diagnosis","2026-11-29 03:22:00.12+00","Mining Ops Admin",madz
+33284,AME31LC000N2P3C0A26QC2303,swap,"Warehouse 1·Ready For Deployment - Repaired By PSU swap",19.4.2·Mining,"2026-11-29 03:22:00.12+00","Mining Ops Admin",madz
+33285,JYZZEABBCJFBH046D,latest_status,"For Repair - 3 Faulty Boards","Ready For Deployment - Repaired","2026-11-29 03:22:33.536+00","Mining Ops Admin",madz
+33286,"BULK ADD",bulk_add,"","1 saved, 0 failed","2026-11-29 03:22:33.748+00","Mining Ops Admin",madz
+33287,AME31LC000N2P3C0A26QC2303,location,19.4.2,AME31LC000P23LC0A26QG1801,"2026-11-29 03:23:49.36+00","Mining Ops Admin",madz
+33288,"BULK ADD",bulk_add,"","1 saved, 0 failed","2026-11-29 03:23:49.567+00","Mining Ops Admin",madz
+33289,AME31LC000N2P3C0A26QC2303,location,AME31LC000P23LC0A26QG1801,19.4.2,"2026-11-29 03:26:17.995+00","Mining Ops Admin",madz
+33290,AME31LC000N2P3C0A26QC2303,latest_status,"",Mining,"2026-11-29 03:26:17.995+00","Mining Ops Admin",madz
+33291,"BULK ADD",bulk_add,"","1 saved, 0 failed","2026-11-29 03:26:18.211+00","Mining Ops Admin",madz
+33292,AME31LC000N2P3C0A26QC2303,swap,19.4.2·Mining,"Warehouse 1 · For Diagnosis","2026-11-29 03:27:07.364+00","Mining Ops Admin",madz
+33293,AME31LC000P23LC0A26QG1801,swap,"Warehouse 2·Ready For Deployment - Repaired By PSU swap",19.4.2·Mining,"2026-11-29 03:27:07.364+00","Mining Ops Admin",madz
+33294,JYZZEABBCJFBH046D,bulk_edit,"Warehouse 1·Ready For Deployment - Repaired","Warehouse 1·Ready For Deployment - Repaired","2026-11-29 03:28:52.361+00","Mining Ops Admin",madz
+33295,JYZZEABBCJFBH05G6,location,7.6.6,WH1,"2026-11-29 04:05:31.527+00","Mining Ops Admin",mirfa
+33296,JYZZEABBCJFBH05G6,latest_status,Mining,"For Diagnosis","2026-11-29 04:05:31.529+00","Mining Ops Admin",mirfa
+33297,AMD61LC000N735C0A21QE0101,location,WH2,2.6.6,"2026-11-29 04:05:31.529+00","Mining Ops Admin",mirfa
+33298,AMD61LC000N735C0A21QE0101,latest_status,Repaired,Mining,"2026-11-29 04:05:31.529+00","Mining Ops Admin",mirfa
+33299,JYZZEABBCJDBI00Y5,location,Warehouse,7.6.6,"2026-11-29 04:05:31.529+00","Mining Ops Admin",mirfa
+33300,JYZZEABBCJDBI00Y5,latest_status,Consolidated,Mining,"2026-11-29 04:05:31.531+00","Mining Ops Admin",mirfa
+33301,AMD61LC000L5TAC0A21SQ1001,location,2.6.6,WH1,"2026-11-29 04:05:31.532+00","Mining Ops Admin",mirfa
+33302,AMD61LC000L5TAC0A21SQ1001,latest_status,Mining,"For Repair","2026-11-29 04:05:31.532+00","Mining Ops Admin",mirfa
+33303,YNAHFEBBEJABA004B,location,"Tech Bldg",108.10.12,"2026-11-29 04:05:31.532+00","Mining Ops Admin",mirfa
+33304,YNAHFEBBEJABA004B,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.534+00","Mining Ops Admin",mirfa
+33305,YNAHFEABDJFJE01HM,location,"Tech Bldg",115.10.8,"2026-11-29 04:05:31.536+00","Mining Ops Admin",mirfa
+33306,YNAHFEABDJFJE01HM,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.537+00","Mining Ops Admin",mirfa
+33307,DGAHGBBBEJEJF005A,location,"Tech Bldg",115.10.14,"2026-11-29 04:05:31.538+00","Mining Ops Admin",mirfa
+33308,DGAHGBBBEJEJF005A,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.538+00","Mining Ops Admin",mirfa
+33309,PIEMFECBDJHBB00MV,location,"Tech Bldg",115.10.12,"2026-11-29 04:05:31.538+00","Mining Ops Admin",mirfa
+33310,PIEMFECBDJHBB00MV,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.54+00","Mining Ops Admin",mirfa
+33311,PIEMFECBDJEJB019B,location,"Tech Bldg",115.10.13,"2026-11-29 04:05:31.541+00","Mining Ops Admin",mirfa
+33312,PIEMFECBDJEJB019B,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.542+00","Mining Ops Admin",mirfa
+33313,PIEMFECBDJEJB0194,location,"Tech Bldg",115.6.10,"2026-11-29 04:05:31.544+00","Mining Ops Admin",mirfa
+33314,PIEMFECBDJEJB0194,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.545+00","Mining Ops Admin",mirfa
+33315,YNAHFEABDAAAA029P,location,"Tech Bldg",115.6.12,"2026-11-29 04:05:31.546+00","Mining Ops Admin",mirfa
+33316,YNAHFEABDAAAA029P,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.548+00","Mining Ops Admin",mirfa
+33317,YNAHFEABDJFJE00KN,location,"Tech Bldg",115.6.11,"2026-11-29 04:05:31.55+00","Mining Ops Admin",mirfa
+33318,YNAHFEABDJFJE00KN,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.551+00","Mining Ops Admin",mirfa
+33319,YNAHFEABDJFJE01FC,location,"Tech Bldg",103.5.9,"2026-11-29 04:05:31.552+00","Mining Ops Admin",mirfa
+33320,YNAHFEABDJFJE01FC,latest_status,"For Repair",Mining,"2026-11-29 04:05:31.553+00","Mining Ops Admin",mirfa
+33321,AME31LC000P4T5C0A26QG2101,location,22.2.6,WH1,"2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33322,AME31LC000P4T5C0A26QG2101,latest_status,Mining,"For Repair","2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33323,AMD61LC000N74UC0A21QE0101,location,WH2,22.2.6,"2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33324,AMD61LC000N74UC0A21QE0101,latest_status,Repaired,Mining,"2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33325,AMD61LC000N7G1C0A21QE0101,location,WH2,24.6.3,"2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33326,AMD61LC000N7G1C0A21QE0101,latest_status,Repaired,Mining,"2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33327,AME31LC000PVFEC0A27QL1305,location,24.6.3,WH1,"2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33328,AME31LC000PVFEC0A27QL1305,latest_status,Mining,"For Repair","2026-11-29 04:05:31.554+00","Mining Ops Admin",mirfa
+33329,AME31LC000P1NNC0A26QG1605,location,WH2,16.8.7,"2026-11-29 04:05:31.555+00","Mining Ops Admin",mirfa
+33330,AME31LC000P1NNC0A26QG1605,latest_status,Repaired,Mining,"2026-11-29 04:05:31.555+00","Mining Ops Admin",mirfa
+33331,AME31LC000P745C0A26QG2503,location,16.8.7,WH1,"2026-11-29 04:05:31.555+00","Mining Ops Admin",mirfa
+33332,AME31LC000P745C0A26QG2503,latest_status,Mining,"For Repair","2026-11-29 04:05:31.555+00","Mining Ops Admin",mirfa
+33333,"MIRFA IMPORT",mirfa_import,"","20 saved, 0 failed","2026-11-29 04:05:31.952+00","Mining Ops Admin",mirfa
+33334,JYZZEAABCJFBH0RNP,swap,13.9.2·Mining,"Warehouse 1 · For Diagnosis","2026-11-29 10:05:31.254+00","Mining Ops Admin",madz
+33335,JYZZEABBCJFBH0DDN,swap,"Warehouse 1·Ready For Deployment - Repaired By Masdar Team",13.9.2·Mining,"2026-11-29 10:05:31.255+00","Mining Ops Admin",madz
+33336,JYZZEABBCJFBH0X2Y,location,"Warehouse 1","Warehouse 2","2026-11-30 02:21:41.339+00","Mining Ops Admin",madz
+33337,JYZZEABBCJFBH0X2Y,latest_status,"For Diagnosis","Ready For Deployment - Consolidated","2026-11-30 02:21:41.34+00","Mining Ops Admin",madz
+33338,JYZZEABBCJEBB09WZ,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-11-30 02:21:41.341+00","Mining Ops Admin",madz
+33339,JYZZEAABCJEBB0JZE,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-11-30 02:21:41.342+00","Mining Ops Admin",madz
+33340,JYZZEAABCJHJH03H8,location,"Warehouse 1","Warehouse 2","2026-11-30 02:21:41.342+00","Mining Ops Admin",madz
+33341,JYZZEAABCJHJH03H8,latest_status,"For Diagnosis","Ready For Deployment - Consolidated","2026-11-30 02:21:41.343+00","Mining Ops Admin",madz
+33342,JYZZEAABCJFBH0RNP,location,"Warehouse 1","Warehouse 2","2026-11-30 02:21:41.343+00","Mining Ops Admin",madz
+33343,JYZZEAABCJFBH0RNP,latest_status,"For Diagnosis","Ready For Deployment - Consolidated","2026-11-30 02:21:41.343+00","Mining Ops Admin",madz
+33344,"BULK ADD",bulk_add,"","5 saved, 0 failed","2026-11-30 02:21:41.636+00","Mining Ops Admin",madz
+33345,PCGPW1212154E3750,location,10.5.7.12,Warehouse,"2026-11-30 02:54:29.734+00","Mining Ops Admin",madz
+33346,PCGPW1212154E3750,latest_status,Deployed,"For Diagnosis","2026-11-30 02:54:29.736+00","Mining Ops Admin",madz
+33347,KLKT329BCJFBE2724,location,"",Warehouse,"2026-11-30 02:54:29.738+00","Mining Ops Admin",madz
+33348,KLKT329BCJFBE2724,latest_status,"","For Diagnosis","2026-11-30 02:54:29.74+00","Mining Ops Admin",madz
+33349,PCGPW1212154E5477,location,Warehouse,10.5.7.12,"2026-11-30 02:54:29.741+00","Mining Ops Admin",madz
+33350,PCGPW1212154E5477,latest_status,"For Diagnosis",Deployed,"2026-11-30 02:54:29.741+00","Mining Ops Admin",madz
+33351,PCGPW1212154E8799,location,Warehouse,10.20.1.12,"2026-11-30 02:54:29.742+00","Mining Ops Admin",madz
+33352,PCGPW1212154E8799,latest_status,"For Diagnosis",Deployed,"2026-11-30 02:54:29.742+00","Mining Ops Admin",madz
+33353,"BULK ADD",bulk_add,"","4 saved, 0 failed","2026-11-30 02:54:29.995+00","Mining Ops Admin",madz
+33354,OLTT329BCJEAG3118,location,"",Warehouse,"2026-11-30 08:30:28.524+00","Mining Ops Admin",madz
+33355,OLTT329BCJEAG3118,latest_status,"","Ready for Deployment","2026-11-30 08:30:28.527+00","Mining Ops Admin",madz
+33356,OLTT329BCJGBB0365,location,"",Warehouse,"2026-11-30 08:30:28.529+00","Mining Ops Admin",madz
+33357,OLTT329BCJGBB0365,latest_status,"","Ready for Deployment","2026-11-30 08:30:28.531+00","Mining Ops Admin",madz
+33358,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-11-30 08:30:28.846+00","Mining Ops Admin",madz
+33359,DGAH323BCJGJD0894,bulk_edit,Warehouse·Faulty,Warehouse·Faulty,"2026-11-30 08:32:08.958+00","Mining Ops Admin",madz
+33360,PCGPW1212154E3995,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-11-30 08:32:08.958+00","Mining Ops Admin",madz
+33361,PCGPW1212154E9012,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-11-30 08:32:08.96+00","Mining Ops Admin",madz
+33362,KLKT329BCJGAC4044,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.725+00","Mining Ops Admin",madz
+33363,KLKT329BCJGAI1833,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.726+00","Mining Ops Admin",madz
+33364,OLTT323BCJGAD7091,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.729+00","Mining Ops Admin",madz
+33365,OLTT329BCJFBD6524,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.73+00","Mining Ops Admin",madz
+33366,OLTT329BCJFJA3618,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.731+00","Mining Ops Admin",madz
+33367,OLTT329BCJGBA0633,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.732+00","Mining Ops Admin",madz
+33368,OLTT329BCJGBB0175,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.733+00","Mining Ops Admin",madz
+33369,PCGPW1212154E3927,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.733+00","Mining Ops Admin",madz
+33370,PCGPW1212154E5479,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.734+00","Mining Ops Admin",madz
+33371,PCGPW1212154E5484,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.735+00","Mining Ops Admin",madz
+33372,PCGPW1212154E5719,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.737+00","Mining Ops Admin",madz
+33373,PCGPW1212154E8123,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.74+00","Mining Ops Admin",madz
+33374,PCGPW1212154E8201,bulk_edit,"Warehouse·For Diagnosis","Warehouse·Ready For Deployment","2026-11-30 08:32:55.741+00","Mining Ops Admin",madz
+33375,OLTT329BCJGBB0365,bulk_edit,"Warehouse·Ready for Deployment","Warehouse·Ready For Deployment","2026-11-30 08:33:27.598+00","Mining Ops Admin",madz
+33376,PCGPW1212154E3452,location,10.13.10.4,Warehouse,"2026-11-30 08:37:09.424+00","Mining Ops Admin",madz
+33377,PCGPW1212154E3452,latest_status,Deployed,"For Diagnosis","2026-11-30 08:37:09.426+00","Mining Ops Admin",madz
+33378,DGAH323BCJGJE0791,location,Warehouse,10.13.10.4,"2026-11-30 08:37:09.427+00","Mining Ops Admin",madz
+33379,DGAH323BCJGJE0791,latest_status,"Ready For Deployment",Deployed,"2026-11-30 08:37:09.427+00","Mining Ops Admin",madz
+33380,"BULK ADD",bulk_add,"","6 saved, 0 failed","2026-11-30 08:37:09.682+00","Mining Ops Admin",madz
+33381,DGAH323BCJGJE0791,location,10.13.10.4,Warehouse,"2026-11-30 08:39:10.387+00","Mining Ops Admin",madz
+33382,DGAH323BCJGJE0791,latest_status,Deployed,"For Diagnosis","2026-11-30 08:39:10.387+00","Mining Ops Admin",madz
+33383,PCGPW1212154E5475,location,Warehouse,10.13.10.4,"2026-11-30 08:39:10.388+00","Mining Ops Admin",madz
+33384,PCGPW1212154E5475,latest_status,"Brand New",Deployed,"2026-11-30 08:39:10.389+00","Mining Ops Admin",madz
+33385,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-11-30 08:39:10.628+00","Mining Ops Admin",madz
+33386,PIEMFEBBDJDAE00SS,bulk_edit,101.9.12·Mining,"Warehouse 2·For Diagnosis","2026-11-30 08:40:50.314+00","Mining Ops Admin",madz
+33387,DGAH323BCJGJD1367,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.627+00","Mining Ops Admin",madz
+33388,DGAH323BCJGJH3328,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.628+00","Mining Ops Admin",madz
+33389,DGAH329BCJEAG0303,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.628+00","Mining Ops Admin",madz
+33390,DGAH329BCJEAG0745,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.628+00","Mining Ops Admin",madz
+33391,DGAH329BCJFBH0003,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.628+00","Mining Ops Admin",madz
+33392,DGQG324BBJGAB0031,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.628+00","Mining Ops Admin",madz
+33393,KLKT323BCJEAE1498,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.629+00","Mining Ops Admin",madz
+33394,KLKT323BCJFJB0302,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.631+00","Mining Ops Admin",madz
+33395,KLKT323BCJFJB2649,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.633+00","Mining Ops Admin",madz
+33396,KLKT323BCJFJB4087,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.634+00","Mining Ops Admin",madz
+33397,KLKT323BCJFJB4634,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.636+00","Mining Ops Admin",madz
+33398,KLKT323BCJFJB4769,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.637+00","Mining Ops Admin",madz
+33399,KLKT323BCJGBE1705,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.638+00","Mining Ops Admin",madz
+33400,KLKT323BCJGBE1731,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.64+00","Mining Ops Admin",madz
+33401,KLKT323BCJGBE1809,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.641+00","Mining Ops Admin",madz
+33402,KLKT323BCJGBE2294,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.643+00","Mining Ops Admin",madz
+33403,KLKT323BCJGBE2322,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.644+00","Mining Ops Admin",madz
+33404,KLKT324BCJEJE2186,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.645+00","Mining Ops Admin",madz
+33405,KLKT329BCJFBE0206,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.647+00","Mining Ops Admin",madz
+33406,KLKT329BCJFBE1260,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.648+00","Mining Ops Admin",madz
+33407,KLKT329BCJFBE1305,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.65+00","Mining Ops Admin",madz
+33408,KLKT329BCJFBE1636,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.651+00","Mining Ops Admin",madz
+33409,KLKT329BCJFBE1723,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.653+00","Mining Ops Admin",madz
+33410,KLKT329BCJFBE2031,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.654+00","Mining Ops Admin",madz
+33411,KLKT329BCJFBE2324,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.655+00","Mining Ops Admin",madz
+33412,KLKT329BCJFBE2478,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.657+00","Mining Ops Admin",madz
+33413,KLKT329BCJFBE2995,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.658+00","Mining Ops Admin",madz
+33414,KLKT329BCJFBG2002,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.66+00","Mining Ops Admin",madz
+33415,KLKT329BCJFBG2194,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.661+00","Mining Ops Admin",madz
+33416,KLKT329BCJGAC0621,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.662+00","Mining Ops Admin",madz
+33417,KLKT329BCJGAC0712,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.664+00","Mining Ops Admin",madz
+33418,KLKT329BCJGAC4044,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.665+00","Mining Ops Admin",madz
+33419,KLKT329BCJGAI1782,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.667+00","Mining Ops Admin",madz
+33420,KLKT329BCJGAI1833,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.668+00","Mining Ops Admin",madz
+33421,KLKT329BCJGAI2469,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.67+00","Mining Ops Admin",madz
+33422,KLKT329BCJGAI3059,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.671+00","Mining Ops Admin",madz
+33423,KLKT329BCJGJD0270,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.673+00","Mining Ops Admin",madz
+33424,KLKT329BCJGJD1512,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.674+00","Mining Ops Admin",madz
+33425,KLKT329BCJGJD1861,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.676+00","Mining Ops Admin",madz
+33426,KLKT329BCJGJD2749,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.677+00","Mining Ops Admin",madz
+33427,KLKT329BCJGJD3445,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.678+00","Mining Ops Admin",madz
+33428,KLKT329BCJGJD3634,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.68+00","Mining Ops Admin",madz
+33429,KLKT329BCJGJD4806,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.681+00","Mining Ops Admin",madz
+33430,KLKT329BCJGJH0548,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.683+00","Mining Ops Admin",madz
+33431,OLTT323BCJEBD3634,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.684+00","Mining Ops Admin",madz
+33432,OLTT323BCJFJE1144,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.686+00","Mining Ops Admin",madz
+33433,OLTT323BCJGAD1502,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.687+00","Mining Ops Admin",madz
+33434,OLTT323BCJGAD3714,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.688+00","Mining Ops Admin",madz
+33435,OLTT323BCJGAD5184,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.69+00","Mining Ops Admin",madz
+33436,OLTT323BCJGAD5365,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.691+00","Mining Ops Admin",madz
+33437,OLTT323BCJGAD5377,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.693+00","Mining Ops Admin",madz
+33438,OLTT323BCJGAD6317,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.694+00","Mining Ops Admin",madz
+33439,OLTT323BCJGAD6776,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.696+00","Mining Ops Admin",madz
+33440,OLTT323BCJGAD7091,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.697+00","Mining Ops Admin",madz
+33441,OLTT323BCJGAD9381,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.699+00","Mining Ops Admin",madz
+33442,OLTT323BCJGJF5717,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.701+00","Mining Ops Admin",madz
+33443,OLTT324BBAAAB0347,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.702+00","Mining Ops Admin",madz
+33444,OLTT324BBABAJ0624,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.703+00","Mining Ops Admin",madz
+33445,OLTT324BBAJAJ6045,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.705+00","Mining Ops Admin",madz
+33446,OLTT329BCJDAB7828,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.706+00","Mining Ops Admin",madz
+33447,OLTT329BCJEAB6424,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.708+00","Mining Ops Admin",madz
+33448,OLTT329BCJEAB6788,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.709+00","Mining Ops Admin",madz
+33449,OLTT329BCJEAG3118,bulk_edit,"Warehouse·Ready for Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.711+00","Mining Ops Admin",madz
+33450,OLTT329BCJEAG4764,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.712+00","Mining Ops Admin",madz
+33451,OLTT329BCJEAG5063,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.714+00","Mining Ops Admin",madz
+33452,OLTT329BCJEAG5110,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.715+00","Mining Ops Admin",madz
+33453,OLTT329BCJEAG5123,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.717+00","Mining Ops Admin",madz
+33454,OLTT329BCJFBD3190,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.718+00","Mining Ops Admin",madz
+33455,OLTT329BCJFBD5956,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.72+00","Mining Ops Admin",madz
+33456,OLTT329BCJFBD6524,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.721+00","Mining Ops Admin",madz
+33457,OLTT329BCJFBD7127,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.723+00","Mining Ops Admin",madz
+33458,OLTT329BCJFJA1016,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.724+00","Mining Ops Admin",madz
+33459,OLTT329BCJFJA3599,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.726+00","Mining Ops Admin",madz
+33460,OLTT329BCJFJA3618,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.727+00","Mining Ops Admin",madz
+33461,OLTT329BCJFJA5173,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.729+00","Mining Ops Admin",madz
+33462,OLTT329BCJFJA6334,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.73+00","Mining Ops Admin",madz
+33463,OLTT329BCJGBA0633,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.732+00","Mining Ops Admin",madz
+33464,OLTT329BCJGBA0866,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.733+00","Mining Ops Admin",madz
+33465,OLTT329BCJGBB0175,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.735+00","Mining Ops Admin",madz
+33466,OLTT329BCJGBB0274,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.736+00","Mining Ops Admin",madz
+33467,OLTT329BCJGBB0365,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.738+00","Mining Ops Admin",madz
+33468,OLTT329BCJGBB0368,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.739+00","Mining Ops Admin",madz
+33469,OLTT329BCJGBB0982,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.741+00","Mining Ops Admin",madz
+33470,OLTT329BCJGBB1577,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.742+00","Mining Ops Admin",madz
+33471,OLTT329BCJGBB1966,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.744+00","Mining Ops Admin",madz
+33472,OLTT329BCJGBJ1503,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.745+00","Mining Ops Admin",madz
+33473,OLTT329BCJGBJ1536,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.747+00","Mining Ops Admin",madz
+33474,OLTT329BCJGBJ2043,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.748+00","Mining Ops Admin",madz
+33475,OLTT329BCJGBJ2233,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.75+00","Mining Ops Admin",madz
+33476,PCGPW1212154E3201,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.752+00","Mining Ops Admin",madz
+33477,PCGPW1212154E3319,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.753+00","Mining Ops Admin",madz
+33478,PCGPW1212154E3332,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.754+00","Mining Ops Admin",madz
+33479,PCGPW1212154E3365,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.756+00","Mining Ops Admin",madz
+33480,PCGPW1212154E3574,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.758+00","Mining Ops Admin",madz
+33481,PCGPW1212154E3745,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.759+00","Mining Ops Admin",madz
+33482,PCGPW1212154E3852,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.761+00","Mining Ops Admin",madz
+33483,PCGPW1212154E3854,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.762+00","Mining Ops Admin",madz
+33484,PCGPW1212154E3861,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.764+00","Mining Ops Admin",madz
+33485,PCGPW1212154E3927,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.765+00","Mining Ops Admin",madz
+33486,PCGPW1212154E4000,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.767+00","Mining Ops Admin",madz
+33487,PCGPW1212154E4002,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.769+00","Mining Ops Admin",madz
+33488,PCGPW1212154E4035,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.772+00","Mining Ops Admin",madz
+33489,PCGPW1212154E4216,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.774+00","Mining Ops Admin",madz
+33490,PCGPW1212154E4571,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.776+00","Mining Ops Admin",madz
+33491,PCGPW1212154E4662,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.777+00","Mining Ops Admin",madz
+33492,PCGPW1212154E5022,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.779+00","Mining Ops Admin",madz
+33493,PCGPW1212154E5072,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.78+00","Mining Ops Admin",madz
+33494,PCGPW1212154E5073,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.782+00","Mining Ops Admin",madz
+33495,PCGPW1212154E5229,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.784+00","Mining Ops Admin",madz
+33496,PCGPW1212154E5257,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.785+00","Mining Ops Admin",madz
+33497,PCGPW1212154E5479,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.787+00","Mining Ops Admin",madz
+33498,PCGPW1212154E5484,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.789+00","Mining Ops Admin",madz
+33499,PCGPW1212154E5719,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.79+00","Mining Ops Admin",madz
+33500,PCGPW1212154E8123,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.792+00","Mining Ops Admin",madz
+33501,PCGPW1212154E8125,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.793+00","Mining Ops Admin",madz
+33502,PCGPW1212154E8201,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.795+00","Mining Ops Admin",madz
+33503,PCGPW1212154E8204,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.796+00","Mining Ops Admin",madz
+33504,PCGPW1212154E8207,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.798+00","Mining Ops Admin",madz
+33505,PCGPW1212154E8603,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.8+00","Mining Ops Admin",madz
+33506,PCGPW1212154E8828,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.801+00","Mining Ops Admin",madz
+33507,PCGPW1212154E9118,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.803+00","Mining Ops Admin",madz
+33508,PCGPW1212154E9624,bulk_edit,"Warehouse·Ready For Deployment","Warehouse·Ready For Deployment","2026-11-30 17:56:00.804+00","Mining Ops Admin",madz
+33509,DGAH323BCJGJH0042,location,"",Warehouse,"2026-12-01 07:05:13.554+00","Mining Ops Admin",madz
+33510,DGAH323BCJGJH0042,latest_status,"","For Diagnosis","2026-12-01 07:05:13.556+00","Mining Ops Admin",madz
+33511,PCGPW1212154E5072,location,Warehouse,10.6.5.6,"2026-12-01 07:05:13.558+00","Mining Ops Admin",madz
+33512,PCGPW1212154E5072,latest_status,"Ready For Deployment",Deployed,"2026-12-01 07:05:13.561+00","Mining Ops Admin",madz
+33513,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-12-01 07:05:14.018+00","Mining Ops Admin",madz
+33514,JYZZEABBCJFBH0WA6,swap,26.6.2·Mining,"Warehouse 1 · For Diagnosis","2026-12-01 07:07:15.728+00","Mining Ops Admin",madz
+33515,JYZZEABBCJFBH00H1,swap,"Warehouse 1·Ready For Deployment - Repaired",26.6.2·Mining,"2026-12-01 07:07:15.729+00","Mining Ops Admin",madz
+33516,JYZZEABBCJFBH1076,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-12-01 10:47:35.571+00","Mining Ops Admin",madz
+33517,JYZZEABBCJFBH0B2G,latest_status,"For Repair - 3 Faulty Boards",Scrapped,"2026-12-01 10:47:35.573+00","Mining Ops Admin",madz
+33518,JYZZEABBCJFBH0WA6,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-12-01 10:47:35.575+00","Mining Ops Admin",madz
+33519,"BULK ADD",bulk_add,"","3 saved, 0 failed","2026-12-01 10:47:35.877+00","Mining Ops Admin",madz
+33520,AME31LC000P803C0A26QG2702,location,27.5.3,WH1,"2026-12-01 10:53:59.691+00","Mining Ops Admin",mirfa
+33521,AME31LC000P803C0A26QG2702,latest_status,Mining,"For Repair","2026-12-01 10:53:59.691+00","Mining Ops Admin",mirfa
+33522,AMD61LC000N78TC0A21QE0101,location,WH2,27.5.3,"2026-12-01 10:53:59.691+00","Mining Ops Admin",mirfa
+33523,AMD61LC000N78TC0A21QE0101,latest_status,Repaired,Mining,"2026-12-01 10:53:59.691+00","Mining Ops Admin",mirfa
+33524,YNAHFEABDJFJE00DG,location,114.9.7,115.6.8,"2026-12-01 10:53:59.691+00","Mining Ops Admin",mirfa
+33525,YNAHFEBBDAAAA02WH,location,112.13.10,"Tech Bldg","2026-12-01 10:53:59.693+00","Mining Ops Admin",mirfa
+33526,YNAHFEBBDAAAA02WH,latest_status,Mining,"For Repair","2026-12-01 10:53:59.693+00","Mining Ops Admin",mirfa
+33527,AME31LC000P7X9C0A26QG2702,location,2.5.15,WH1,"2026-12-01 10:53:59.694+00","Mining Ops Admin",mirfa
+33528,AME31LC000P7X9C0A26QG2702,latest_status,Mining,"For Repair","2026-12-01 10:53:59.694+00","Mining Ops Admin",mirfa
+33529,AME31LC000P3LLC0A26QG2001,location,WH1,2.5.15,"2026-12-01 10:53:59.694+00","Mining Ops Admin",mirfa
+33530,AME31LC000P3LLC0A26QG2001,latest_status,Repaired,Mining,"2026-12-01 10:53:59.694+00","Mining Ops Admin",mirfa
+33531,"MIRFA IMPORT",mirfa_import,"","6 saved, 0 failed","2026-12-01 10:53:59.93+00","Mining Ops Admin",mirfa
+33532,OLTT329BCJEAG4810,location,"",Warehouse,"2026-12-02 10:35:31.22+00","Mining Ops Admin",madz
+33533,OLTT329BCJEAG4810,latest_status,"","For Diagnosis","2026-12-02 10:35:31.222+00","Mining Ops Admin",madz
+33534,PCGPW1212154E8125,location,Warehouse,10.1.9.9,"2026-12-02 10:35:31.224+00","Mining Ops Admin",madz
+33535,PCGPW1212154E8125,latest_status,"Ready For Deployment",Deployed,"2026-12-02 10:35:31.225+00","Mining Ops Admin",madz
+33536,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-12-02 10:35:31.539+00","Mining Ops Admin",madz
+33537,JYZZEABBCJFBH00H1,location,26.6.2,"Warehouse 1","2026-12-02 10:40:32.717+00","Mining Ops Admin",madz
+33538,JYZZEABBCJFBH00H1,latest_status,Mining,"For Repair - 3 Faulty Boards","2026-12-02 10:40:32.719+00","Mining Ops Admin",madz
+33539,JYZZEAABCJFBH0K7Z,latest_status,"For Repair - 3 Faulty Boards","Ready For Deployment - Repaired","2026-12-02 10:40:32.721+00","Mining Ops Admin",madz
+33540,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-12-02 10:40:32.952+00","Mining Ops Admin",madz
+33541,JYZZEABBCJFBH00H1,location,"Warehouse 1",26.6.2,"2026-12-02 10:44:14.269+00","Mining Ops Admin",madz
+33542,JYZZEABBCJFBH00H1,latest_status,"For Repair - 3 Faulty Boards",Mining,"2026-12-02 10:44:14.271+00","Mining Ops Admin",madz
+33543,JYZZEABBCJFBH00H1,container,Unknown,26,"2026-12-02 10:44:14.274+00","Mining Ops Admin",madz
+33544,JYZZEABBCJFBH00H1,tank,Unknown,6,"2026-12-02 10:44:14.275+00","Mining Ops Admin",madz
+33545,JYZZEABBCJFBH00H1,position,Unknown,2,"2026-12-02 10:44:14.277+00","Mining Ops Admin",madz
+33546,JYZZEABBCJFBH00H1,swap,26.6.2·Mining,"Warehouse 1 · For Diagnosis","2026-12-02 10:44:33.15+00","Mining Ops Admin",madz
+33547,SMTTEABBCJFJB025X,swap,"Warehouse 2·Ready For Deployment - Consolidated",26.6.2·Mining,"2026-12-02 10:44:33.152+00","Mining Ops Admin",madz
+33548,JYZZEAABCJFBH099S,swap,26.7.15·Mining,"Warehouse 1 · For Diagnosis","2026-12-02 10:44:33.155+00","Mining Ops Admin",madz
+33549,JYZZEABBCJEBB024L,swap,"Warehouse 1·Ready For Deployment - Repaired",26.7.15·Mining,"2026-12-02 10:44:33.156+00","Mining Ops Admin",madz
+33550,JYZZEABBCJFBH00H1,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-12-02 10:46:20.683+00","Mining Ops Admin",madz
+33551,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-12-02 10:46:20.916+00","Mining Ops Admin",madz
+33552,JYZZEAABCJFBH099S,location,"Warehouse 1","Warehouse 2","2026-12-03 05:43:02.412+00","Mining Ops Admin",madz
+33553,JYZZEAABCJFBH099S,latest_status,"For Diagnosis","Ready For Deployment - Consolidated","2026-12-03 05:43:02.413+00","Mining Ops Admin",madz
+33554,JYZZEAABCJFBH0RF8,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-12-03 05:43:02.413+00","Mining Ops Admin",madz
+33555,JYZZEABBCJFBH00H1,latest_status,"For Repair - 3 Faulty Boards","Ready For Deployment - Repaired","2026-12-03 05:43:02.414+00","Mining Ops Admin",madz
+33556,"BULK ADD",bulk_add,"","3 saved, 0 failed","2026-12-03 05:43:03.026+00","Mining Ops Admin",madz
+33557,JYZZEAABCJFBH0WVZ,swap,26.5.16·Mining,"Warehouse 1 · For Diagnosis","2026-12-03 05:44:45.631+00","Mining Ops Admin",madz
+33558,JYZZEAABCJFBH0K7Z,swap,"Warehouse 1·Ready For Deployment - Repaired",26.5.16·Mining,"2026-12-03 05:44:45.633+00","Mining Ops Admin",madz
+33559,KLKT329BCJFBE2724,bulk_edit,"Warehouse·For Diagnosis","Warehouse 2·Faulty","2026-12-03 05:50:28.976+00","Mining Ops Admin",madz
+33560,OLTT323BCJEBD4208,bulk_edit,"Warehouse·For Diagnosis","Warehouse 2·Faulty","2026-12-03 05:50:28.978+00","Mining Ops Admin",madz
+33561,DGAH323BCJGJE0791,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-12-03 05:50:56.108+00","Mining Ops Admin",madz
+33562,DGAH323BCJGJH0042,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-12-03 05:50:56.108+00","Mining Ops Admin",madz
+33563,OLTT329BCJEAG4810,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-12-03 05:50:56.108+00","Mining Ops Admin",madz
+33564,PCGPW1212154E3452,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-12-03 05:50:56.109+00","Mining Ops Admin",madz
+33565,PCGPW1212154E3750,bulk_edit,"Warehouse·For Diagnosis",Warehouse·Faulty,"2026-12-03 05:50:56.11+00","Mining Ops Admin",madz
+33566,AME31LC000P31ZC0A26QG1901,swap,24.9.2·Mining,"Warehouse 1 · For Diagnosis","2026-12-04 02:46:42.182+00","Mining Ops Admin",madz
+33567,AME31LC000MZ2CC0A26QC1902,swap,"Warehouse 2·Ready For Deployment - Repaired By PSU swap",24.9.2·Mining,"2026-12-04 02:46:42.183+00","Mining Ops Admin",madz
+33568,AMD61LC000N7BDC0A21QE0101,bulk_edit,10.31.2.4·Onboarded,10.31.2.4·Mining,"2026-12-04 18:22:56.731+00","Mining Ops Admin",mirfa
+33569,JYZZEABBCJEBB024L,swap,26.7.15·Mining,"Warehouse 1 · For Diagnosis","2026-12-05 02:27:05.093+00","Mining Ops Admin",madz
+33570,JYZZEABBCJFBH00H1,swap,"Warehouse 1·Ready For Deployment - Repaired",26.7.15·Mining,"2026-12-05 02:27:05.095+00","Mining Ops Admin",madz
+33571,JYZZEAABCJFBH0HYH,swap,17.10.1·Mining,"Warehouse 1 · For Diagnosis","2026-12-05 02:27:05.1+00","Mining Ops Admin",madz
+33572,JYZZEAABCJEBB0G59,swap,"Warehouse 2·Ready For Deployment - Consolidated",17.10.1·Mining,"2026-12-05 02:27:05.105+00","Mining Ops Admin",madz
+33573,JYZZEAABCJFBH0K7Z,swap,26.5.16·Mining,"Warehouse 1 · For Diagnosis","2026-12-05 02:27:05.108+00","Mining Ops Admin",madz
+33574,JYZZEAABCJFBH0PTH,swap,"Warehouse 2·Ready For Deployment - Consolidated",26.5.16·Mining,"2026-12-05 02:27:05.113+00","Mining Ops Admin",madz
+33575,JYZZEABBCJEBB024L,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-12-05 02:34:40.398+00","Mining Ops Admin",madz
+33576,JYZZEAABCJFBH0PZX,latest_status,"For Repair - 3 Faulty Boards","Ready For Deployment - Repaired","2026-12-05 02:34:40.401+00","Mining Ops Admin",madz
+33577,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-12-05 02:34:40.659+00","Mining Ops Admin",madz
+33578,AME31LC000P6X0C0A26QG2503,latest_status,Repaired,"For Repair","2026-12-05 02:59:41.537+00","Mining Ops Admin",mirfa
+33579,AME31LC000P71UC0A26QG2503,location,WH1,22.5.3,"2026-12-05 02:59:41.537+00","Mining Ops Admin",mirfa
+33580,AME31LC000P71UC0A26QG2503,latest_status,Repaired,Mining,"2026-12-05 02:59:41.537+00","Mining Ops Admin",mirfa
+33581,AME31LC000P3MKC0A26QG2001,location,WH2,WH1,"2026-12-05 02:59:41.537+00","Mining Ops Admin",mirfa
+33582,AME31LC000P3MKC0A26QG2001,latest_status,Repaired,"For Repair","2026-12-05 02:59:41.537+00","Mining Ops Admin",mirfa
+33583,YNAHFEBBDJFJE00CW,location,"BM Repair Hub","Bitmain Warehouse","2026-12-05 02:59:41.538+00","Mining Ops Admin",mirfa
+33584,YNAHFEBBDJFJE00CW,latest_status,"Sent Back To Bm - Scrapped","With Bitmain","2026-12-05 02:59:41.54+00","Mining Ops Admin",mirfa
+33585,YNAHFEABDAAAA03VE,location,"BM Repair Hub","Bitmain Warehouse","2026-12-05 02:59:41.542+00","Mining Ops Admin",mirfa
+33586,YNAHFEABDAAAA03VE,latest_status,"Sent Back To Bm - Scrapped","With Bitmain","2026-12-05 02:59:41.543+00","Mining Ops Admin",mirfa
+33587,YNAHFEABDAAAA04JZ,location,"BM Repair Hub","Bitmain Warehouse","2026-12-05 02:59:41.544+00","Mining Ops Admin",mirfa
+33588,YNAHFEABDAAAA04JZ,latest_status,"Sent Back To Bm - Scrapped","With Bitmain","2026-12-05 02:59:41.545+00","Mining Ops Admin",mirfa
+33589,YNAHFEBBDAAAA02CK,location,"BM Repair Hub","Bitmain Warehouse","2026-12-05 02:59:41.545+00","Mining Ops Admin",mirfa
+33590,YNAHFEBBDAAAA02CK,latest_status,"Sent Back To Bm - Scrapped","With Bitmain","2026-12-05 02:59:41.546+00","Mining Ops Admin",mirfa
+33591,PIEMFECBDJDAE02MT,latest_status,"Faulty + Repair","For Repair","2026-12-05 02:59:41.546+00","Mining Ops Admin",mirfa
+33592,ONETFECBDAAJH00CW,latest_status,"Faulty + Repair","For Repair","2026-12-05 02:59:41.547+00","Mining Ops Admin",mirfa
+33593,YNAHFEABDAAAA03VK,latest_status,"Faulty + Repair","For Repair","2026-12-05 02:59:41.547+00","Mining Ops Admin",mirfa
+33594,YNAHFEBBDAAAA0118,latest_status,"Faulty + Repair","For Repair","2026-12-05 02:59:41.548+00","Mining Ops Admin",mirfa
+33595,DGAHGBBBEJDAD00GY,location,107.10.13,"Tech Bldg","2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33596,DGAHGBBBEJDAD00GY,latest_status,Mining,"For Repair","2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33597,AME31LC000P35EC0A26QG1901,location,WH1,2.6.6,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33598,AME31LC000P35EC0A26QG1901,latest_status,Repaired,Mining,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33599,AMD61LC000N735C0A21QE0101,location,2.6.6,WH1,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33600,AMD61LC000N735C0A21QE0101,latest_status,Mining,"For Repair","2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33601,AME31LC000P6ZKC0A26QG2503,location,23.7.14,WH1,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33602,AME31LC000P6ZKC0A26QG2503,latest_status,Mining,"For Repair","2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33603,AMD61LC000N78RC0A21QE0101,location,WH2,23.7.14,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33604,AMD61LC000N78RC0A21QE0101,latest_status,Repaired,Mining,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33605,AME31LC000P4KSC0A26QG2101,location,22.5.3,WH1,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33606,AME31LC000P4KSC0A26QG2101,latest_status,Mining,"For Repair","2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33607,AME31LC000P6U7C0A26QG2503,location,31.11.4,WH1,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33608,AME31LC000P6U7C0A26QG2503,latest_status,Mining,"For Repair","2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33609,AMF31LC000QW67C2A33QN2602,location,WH1,31.11.4,"2026-12-05 02:59:41.549+00","Mining Ops Admin",mirfa
+33610,AMF31LC000QW67C2A33QN2602,latest_status,Repaired,Mining,"2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33611,JYZZEAABCJCBE00KD,location,WH1,10.12.9,"2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33612,JYZZEAABCJCBE00KD,latest_status,Consolidated,Mining,"2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33613,JYZZEAABCJEBB0HST,location,10.12.9,WH1,"2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33614,JYZZEAABCJEBB0HST,latest_status,Mining,"For Diagnosis","2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33615,AMD61LC000N74UC0A21QE0101,location,22.2.6,WH1,"2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33616,AMD61LC000N74UC0A21QE0101,latest_status,Mining,"For Repair","2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33617,AME31LC000P7XAC0A26QG2702,location,WH2,22.2.6,"2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33618,AME31LC000P7XAC0A26QG2702,latest_status,Repaired,Mining,"2026-12-05 02:59:41.55+00","Mining Ops Admin",mirfa
+33619,"MIRFA IMPORT",mirfa_import,"","25 saved, 0 failed","2026-12-05 02:59:41.819+00","Mining Ops Admin",mirfa
+33620,JYZZEAABCJFBH0PTH,swap,26.5.16·Mining,"Warehouse 1 · For Diagnosis","2026-12-06 03:40:56.921+00","Mining Ops Admin",madz
+33621,JYZZEABBCJEBB024L,swap,"Warehouse 1·For Repair - 3 Faulty Boards",26.5.16·Mining,"2026-12-06 03:40:56.923+00","Mining Ops Admin",madz
+33622,AME31LC000LCZ9C2A26SU2301,swap,21.5.6·Mining,"Warehouse 1 · For Diagnosis","2026-12-06 03:40:56.925+00","Mining Ops Admin",madz
+33623,AME31LC000P31BC0A26QG1901,swap,"Warehouse 2·Ready For Deployment - Repaired By PSU swap",21.5.6·Mining,"2026-12-06 03:40:56.925+00","Mining Ops Admin",madz
+33624,JYZZEABBCJEBB024L,swap,26.5.16·Mining,"Warehouse 1 · For Diagnosis","2026-12-06 03:41:28.821+00","Mining Ops Admin",madz
+33625,JYZZEAABCJFBH0SZP,swap,"Warehouse 1·Ready For Deployment - Repaired By Masdar Team",26.5.16·Mining,"2026-12-06 03:41:28.822+00","Mining Ops Admin",madz
+33626,JYZZEAABCJFBH0K7Z,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-12-06 03:43:56.328+00","Mining Ops Admin",madz
+33627,JYZZEABBCJEBB024L,latest_status,"For Diagnosis","For Repair - 3 Faulty Boards","2026-12-06 03:43:56.333+00","Mining Ops Admin",madz
+33628,"BULK ADD",bulk_add,"","2 saved, 0 failed","2026-12-06 03:43:56.579+00","Mining Ops Admin",madz
