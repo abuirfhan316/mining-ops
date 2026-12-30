@@ -50,14 +50,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
   :root {
-    --bg: #0a0c10;
-    --surface: #111318;
-    --surface2: #181b22;
-    --surface3: #1e2130;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #e2e4ed;
-    --muted: #6b7280;
+    --bg: #111c25;
+    --surface: #172631;
+    --surface2: #1d2d39;
+    --surface3: #263846;
+    --border: rgba(180,205,220,0.12);
+    --border2: rgba(180,205,220,0.20);
+    --text: #e2eaf0;
+    --muted: #9aaab6;
     --amber: #f59e0b;
     --amber-dim: rgba(245,158,11,0.12);
     --green: #10b981;
@@ -151,6 +151,10 @@
   .psu-bd-card.amber .psu-bd-val { color: var(--amber); }
   .psu-bd-card.red .psu-bd-val { color: var(--red); }
   .psu-bd-card .psu-bd-lab { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .sidebar-psu-breakdown { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+  .sidebar-psu-breakdown .psu-bd-card { min-width:0; padding:8px 10px; }
+  .sidebar-psu-breakdown .psu-bd-val { font-size:20px; }
+  .sidebar-psu-breakdown .psu-bd-bar { margin-top:5px; }
  .stat-card.clickable, .psu-bd-card.clickable { cursor: pointer; }
  .stat-card.clickable:hover, .psu-bd-card.clickable:hover { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
   .psu-bd-bar { height: 4px; background: var(--border2); border-radius: 2px; margin-top: 8px; overflow: hidden; }
@@ -165,12 +169,35 @@
   /* ── TOOLBAR ── */
   .toolbar { padding: 12px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); flex-shrink: 0; }
   .search-box { flex: 1; min-width: 200px; max-width: 320px; position: relative; }
+  .toolbar-search { flex: 1 1 460px; min-width: min(320px, 100%); max-width: none; }
+  .toolbar-search input { min-height: 38px; font-size: 14px !important; }
   .search-box input { width: 100%; background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--radius); padding: 7px 12px 7px 32px; color: var(--text); font-size: 13px; outline: none; }
   .search-box input:focus { border-color: var(--amber); }
   .search-box .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
   select.filter { background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--radius); padding: 7px 10px; color: var(--text); font-size: 13px; outline: none; cursor: pointer; }
   #sidebarSiteSelect { border-color: #fff; }
   select.filter:focus { border-color: var(--amber); }
+  .toolbar { position: relative; z-index: 20; }
+  .toolbar-menu { position: relative; flex: 0 0 auto; }
+  .toolbar-menu > summary { list-style: none; cursor: pointer; }
+  .toolbar-menu > summary::-webkit-details-marker { display: none; }
+  .toolbar-menu[open] > summary { border-color: var(--amber); }
+  .toolbar-menu-panel { position: absolute; z-index: 30; top: calc(100% + 7px); right: 0; min-width: 220px; padding: 12px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+  .toolbar-filter-panel { width: min(330px, calc(100vw - 32px)); display: grid; gap: 9px; }
+  .toolbar-filter-panel > label { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; color: var(--text); font-size: 12px; }
+  .toolbar-filter-panel select { width: 100%; min-width: 0; padding: 6px 8px; font-size: 12px; }
+  .toolbar-columns-panel { width: 255px; }
+  .toolbar-menu-title { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 8px; }
+  .toolbar-column-list { display: grid; grid-template-columns:1fr 1fr; gap:7px 10px; margin-bottom:12px; }
+  .toolbar-column-list label { display:flex; align-items:center; gap:6px; color:var(--text); font-size:12px; white-space:nowrap; }
+  .toolbar-column-list input { accent-color:var(--amber); }
+  .toolbar-export-panel { display:grid; gap:7px; min-width:230px; }
+  .toolbar-export-panel .btn { justify-content:flex-start; width:100%; }
+  @media (max-width:640px) {
+    .toolbar { padding:10px 12px; gap:7px; }
+    .toolbar-search { flex-basis:100%; }
+    .toolbar-menu-panel { right:auto; left:0; }
+  }
 
   .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; white-space: nowrap; }
   .btn-primary { background: var(--amber); color: #000; }
@@ -225,6 +252,8 @@
   /* ── PAGINATION ── */
   .pagination { padding: 10px 20px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; background: var(--surface); }
   .page-info { font-size: 12px; color: var(--muted); }
+  .page-size-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  .page-size-control select { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); padding: 4px 8px; border-radius: 6px; font-size: 12px; }
   .page-btns { display: flex; gap: 4px; }
   .page-btn { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
   .page-btn:hover { background: var(--surface3); }
@@ -276,7 +305,7 @@
   .loading-row td { text-align: center; color: var(--muted); padding: 40px; }
   .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--border2); border-top-color: var(--amber); border-radius: 50%; animation: spin 0.6s linear infinite; }
   @keyframes spin { to{transform:rotate(360deg)} }
-  body.light { --bg:#f4f6f8; --surface:#fff; --surface2:#eef1f5; --surface3:#e2e7ee; --border:rgba(15,23,42,.1); --border2:rgba(15,23,42,.18); --text:#172033; --muted:#64748b; --amber-dim:rgba(245,158,11,.14); --green-dim:rgba(16,185,129,.12); --red-dim:rgba(239,68,68,.12); --blue-dim:rgba(59,130,246,.12); }
+  body.light { --bg:#e9eef3; --surface:#f8fafc; --surface2:#eef3f7; --surface3:#dfe7ee; --border:rgba(30,50,70,.14); --border2:rgba(30,50,70,.23); --text:#172b3a; --muted:#607383; --amber-dim:rgba(245,158,11,.14); --green-dim:rgba(16,185,129,.12); --red-dim:rgba(239,68,68,.12); --blue-dim:rgba(59,130,246,.12); }
   body.light th { background: transparent; color: #000 !important; font-weight: 800; }
   body.light .bd-status-num { color: #000 !important; font-weight: 800; }
   body.light .audit-plain-text { color: #000 !important; }
@@ -322,7 +351,22 @@
 
   /* ── AUTH ── */
   .auth-wrap { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
-  .auth-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 36px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .auth-card { position:relative; z-index:1; background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 36px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .login-sparkles { position:absolute; z-index:0; inset:0; pointer-events:none; opacity:1; overflow:hidden; }
+  .login-sparkles::before, .login-sparkles::after { content:""; position:absolute; inset:-8%; background-repeat:no-repeat; }
+  .login-sparkles::before { background-image:radial-gradient(circle at 12% 22%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 22% 74%,rgba(251,191,36,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 34% 16%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 43% 85%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 58% 19%,rgba(251,191,36,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 70% 72%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 82% 31%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 91% 82%,rgba(251,191,36,.8) 0 1px,transparent 2px); animation:loginStars 3.4s ease-in-out infinite alternate; }
+  .login-sparkles::after { background-image:radial-gradient(circle at 8% 56%,rgba(251,191,36,.8) 0 1px,transparent 2px),radial-gradient(circle at 28% 39%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 48% 48%,rgba(255,255,255,.85) 0 1px,transparent 2px),radial-gradient(circle at 64% 88%,rgba(251,191,36,.8) 0 1px,transparent 2px),radial-gradient(circle at 76% 12%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 96% 48%,rgba(255,255,255,.8) 0 1px,transparent 2px); animation:loginStars 4.1s ease-in-out -1.7s infinite alternate-reverse; }
+  @keyframes loginStars { from { opacity:.28; transform:scale(.99); } to { opacity:1; transform:scale(1.015); } }
+  .auth-wrap.login-entering { animation:loginReveal .82s ease-in forwards; }
+  .login-entering .auth-card { transform-origin:center; animation:loginCardZoom .82s cubic-bezier(.55,0,.8,.25) forwards; }
+  .login-entering .login-sparkles { animation:loginSparkle .82s ease-out forwards; }
+  @keyframes loginReveal { 0%,45% { opacity:1; } 100% { opacity:0; } }
+  @keyframes loginCardZoom { 0% { transform:scale(1); opacity:1; } 50% { opacity:1; } 100% { transform:scale(5); opacity:0; } }
+  @keyframes loginSparkle { 0% { opacity:0; transform:scale(.6); } 35% { opacity:1; } 100% { opacity:0; transform:scale(1.8); } }
+  @media (prefers-reduced-motion:reduce) { .auth-wrap.login-entering,.login-entering .auth-card,.login-entering .login-sparkles,.login-sparkles::before,.login-sparkles::after { animation-duration:.01ms; animation-iteration-count:1; } }
+  .psu-table-scroll { flex:1; min-height:0; overflow:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); }
+  #psuContent, #apsuContent { display:flex; flex-direction:column; flex:1; min-height:0; }
+  #psuContent thead th, #apsuContent thead th { position:sticky; top:0; z-index:11; background:var(--amber); }
   .auth-logo { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
   .auth-logo span { color: var(--amber); }
   .auth-sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
@@ -338,12 +382,314 @@
   .role-admin { background: var(--amber-dim); color: var(--amber); }
   .role-staff { background: var(--blue-dim); color: var(--blue); }
   .nav-badge { margin-left: auto; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; display: none; }
+.dashboard-page { padding:22px; overflow-y:auto; }
+.dashboard-header { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
+.dashboard-controls { display:flex; align-items:center; gap:8px; }
+.dashboard-report-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.dashboard-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
+.dashboard-stat-card { width:100%; min-width:0; padding:13px 15px; text-align:left; background:var(--surface); color:var(--text); border:1px solid var(--border); border-top:3px solid var(--dash-accent); border-radius:var(--radius); cursor:pointer; transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease; }
+.dashboard-stat-card:hover { transform:translateY(-1px); border-color:var(--dash-accent); box-shadow:0 3px 12px rgba(0,0,0,.16); }
+.dashboard-stat-card:focus-visible { outline:2px solid var(--dash-accent); outline-offset:2px; }
+.dashboard-stat-label { display:block; font-size:11px; color:var(--muted); }
+.dashboard-stat-value { display:block; font-size:23px; font-weight:700; color:#fff; margin-top:5px; font-variant-numeric:tabular-nums; }
+body.light .dashboard-stat-label { color:#475569; }
+body.light .dashboard-stat-value { color:#172033; }
+.dashboard-section { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; min-width:0; }
+.dashboard-section-title { color:#fff; font-size:14px; font-weight:650; margin:0 0 12px; }
+.dashboard-table-wrap { width:100%; overflow-x:auto; }
+.dashboard-table { width:100%; border-collapse:collapse; font-size:12px; }
+.dashboard-table th { color:#000; background:var(--amber); font-weight:800; text-align:center; text-transform:uppercase; letter-spacing:.07em; padding:10px 12px; border-bottom:1px solid var(--border2); white-space:nowrap; }
+.dashboard-table td { color:#e7edf5; font-weight:600; padding:9px 12px; border-bottom:1px solid rgba(255,255,255,.06); }
+.dashboard-table tbody tr:last-child td { border-bottom:0; }
+.dashboard-table .dashboard-count { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dashboard-table .dashboard-family-row td { background:rgba(255,255,255,.045); color:#e7edf5; font-weight:700; }
+.dashboard-table .dashboard-total-row td { border-top:1px solid var(--border); color:#fff; font-weight:700; }
+body.light .dashboard-table td { color:#172033; }
+body.light .dashboard-table .dashboard-family-row td { background:#e7edf2; color:#172b3a; }
+body.light .dashboard-table .dashboard-total-row td { background:#dfe7ee; color:#172b3a; }
+body.light .dashboard-section { border-color:#c5d0d9; }
+body.light .dashboard-table th { border-bottom-color:#9babb8; border-right-color:#c5d0d9; }
+body.light .dashboard-table td { border-bottom:1px solid #c5d0d9; border-right:1px solid #c5d0d9; }
+body.light .dashboard-table .dashboard-total-row td { border-top-color:#9babb8; }
+.dashboard-miner-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:14px; align-items:start; margin-bottom:16px; }
+.dashboard-psu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
+.dashboard-psu-card { border:1px solid var(--border); border-radius:9px; padding:14px; min-width:0; }
+@media (max-width:640px) {
+  .dashboard-page { padding:14px; }
+  .dashboard-section { padding:12px; }
+  .dashboard-controls { width:100%; }
+  .dashboard-controls select { flex:1; }
+  .dashboard-report-actions { width:100%; }
+  .dashboard-report-actions .btn { flex:1; justify-content:center; }
+}
+#dashboardReportModal .dashboard-report-modal { width:100%; max-width:min(1600px, calc(100vw - 32px)); max-height:calc(100vh - 32px); overflow-y:auto; }
+#dashboardReportModal .dashboard-report-site { min-width:150px; }
+#dashboardReportMount > .hidden { display:none !important; }
+#dashboardReportMount > div[id^="view-"] { padding:18px !important; overflow:visible !important; }
+#dashboardReportMount .dashboard-report-section { border:1px solid var(--border); border-radius:var(--radius); margin:0 0 14px; background:var(--surface); }
+@media (max-width:640px) {
+  #dashboardReportModal .dashboard-report-modal { max-width:calc(100vw - 16px); max-height:calc(100vh - 16px); }
+  #dashboardReportMount > div[id^="view-"] { padding:12px !important; }
+}
+#editModal .modal { max-width:760px; }
+#bulkModal .modal, #swapModal .modal { max-width:min(960px, calc(100vw - 40px)) !important; }
+#bulkText, #swapBulkText { white-space:pre-wrap !important; overflow-wrap:anywhere; word-break:break-word; }
+#serialHistoryModal .modal { max-width:min(1400px, calc(100vw - 40px)) !important; max-height:calc(100vh - 40px); }
+#serialHistoryModal .modal-body { overflow:visible; }
+.serial-history-timeline { max-height:none !important; overflow:visible !important; }
+.serial-history-changes { max-height:none !important; overflow:visible !important; }
+.serial-history-table { table-layout:fixed; }
+.serial-history-table td { overflow-wrap:anywhere; }
+#mainDbModal .modal { max-width:min(1400px, calc(100vw - 40px)) !important; max-height:calc(100vh - 40px); }
+#mainDbText { min-height:62vh !important; max-height:65vh; white-space:pre-wrap !important; overflow-wrap:anywhere; word-break:break-word; }
+.inventory-import-modal { max-width:min(1500px, calc(100vw - 40px)) !important; max-height:calc(100vh - 40px); }
+.import-preview-table-wrap { max-height:58vh; overflow:auto; border-radius:var(--radius); border:1px solid var(--border); }
+.import-preview-table { width:100%; table-layout:fixed; }
+.import-preview-table th, .import-preview-table td { overflow-wrap:anywhere; }
+#statsDetailModal .modal { max-width:min(1120px, calc(100vw - 40px)) !important; }
+#statsDetailModal .stats-detail-wrap { overflow-x:hidden !important; }
+#statsDetailModal .stats-detail-table { width:100%; table-layout:fixed; }
+#statsDetailModal .stats-detail-table th, #statsDetailModal .stats-detail-table td { white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+#statsDetailModal .stats-detail-table .badge { display:inline-block; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+#statsDetailModal .stats-detail-table th:nth-child(1) { width:28%; }
+#statsDetailModal .stats-detail-table th:nth-child(2) { width:22%; }
+#statsDetailModal .stats-detail-table th:nth-child(3) { width:18%; }
+#statsDetailModal .stats-detail-table th:nth-child(4) { width:32%; }
+@media (max-width:640px) {
+  #editModal .modal, #bulkModal .modal, #swapModal .modal, #serialHistoryModal .modal, #mainDbModal .modal, #statsDetailModal .modal, .inventory-import-modal { max-width:calc(100vw - 24px) !important; }
+  #mainDbText { min-height:55vh !important; }
+}
+/* Phone and narrow-tablet layout. Desktop rules above remain in effect. */
+@media (max-width:760px) {
+  html, body { height:100%; height:100dvh; }
+  body { overflow:hidden; }
+  .app { height:100%; height:100dvh; }
+  .topbar { height:auto; min-height:48px; padding:6px 10px; gap:6px; flex-wrap:wrap; }
+  .topbar-left { gap:8px; }
+  .topbar > div:last-child { flex:1 1 100%; min-width:0; justify-content:flex-start; flex-wrap:nowrap; gap:5px !important; overflow-x:auto; white-space:nowrap; }
+  .topbar .btc-chip { display:flex !important; flex:none; }
+  .btc-title-chip { padding:4px 9px; }
+  .user-chip { max-width:150px; overflow:hidden; white-space:nowrap; }
+  .topbar .btn { min-height:36px; padding:6px 9px; font-size:12px; }
+
+  .main { flex:1; min-height:0; flex-direction:column; }
+  .sidebar { width:100%; height:auto; max-height:64px; padding:5px 8px; display:flex; align-items:center; gap:12px; overflow-x:auto; overflow-y:hidden; border-right:0; border-bottom:1px solid var(--border); }
+  .sidebar-section { display:flex; align-items:center; gap:4px; flex:none; margin:0; }
+  .sidebar-label { display:none !important; }
+  .sidebar .stat-card { display:flex !important; flex-direction:column; justify-content:center; width:112px; min-width:112px; height:52px; padding:4px 8px; margin:0 !important; }
+  .sidebar .stat-card .stat-val { font-size:16px; line-height:1.2; }
+  .sidebar .stat-card .stat-lab { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; }
+  .sidebar-section:first-child > select { width:110px !important; min-width:110px; margin:0 !important; }
+  .sidebar-section:first-child > div[id^="sidebarSite-"]:not([style*="display:none"]):not([style*="display: none"]) { display:flex !important; align-items:center; gap:4px; }
+  .sidebar .nav-item { width:auto; min-width:max-content; min-height:42px; padding:7px 9px; font-size:12px; }
+  .nav-icon { flex:none; }
+  .content { flex:1; min-height:0; width:100%; }
+
+  #view-inventory > div:first-child { flex-wrap:wrap; padding:12px 12px 0 !important; }
+  #view-inventory > div:first-child > div:last-child { width:100%; justify-content:flex-start; }
+  #view-inventory .toolbar { padding:9px 12px; gap:7px; }
+  #view-inventory .toolbar-search { flex:1 1 100%; min-width:0; }
+  #view-inventory > div[style*="padding:0 20px 12px"] { padding:0 12px 8px !important; }
+  #view-inventory .selected-bar { margin:0 10px; flex-wrap:wrap; }
+  .table-wrap { width:100%; overflow:auto; -webkit-overflow-scrolling:touch; }
+  .table-wrap table { min-width:900px; }
+  #view-inventory .table-wrap table.mobile-record-table,
+  #view-psu .psu-table-scroll table.mobile-record-table,
+  #view-apsu .psu-table-scroll table.mobile-record-table { display:block; width:100%; min-width:0 !important; border-collapse:separate; border-spacing:0; }
+  #view-inventory table.mobile-record-table colgroup,
+  #view-psu table.mobile-record-table colgroup,
+  #view-apsu table.mobile-record-table colgroup,
+  #view-inventory table.mobile-record-table thead,
+  #view-psu table.mobile-record-table thead,
+  #view-apsu table.mobile-record-table thead { display:none; }
+  #view-inventory table.mobile-record-table tbody,
+  #view-psu table.mobile-record-table tbody,
+  #view-apsu table.mobile-record-table tbody { display:block; }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row),
+  #view-psu table.mobile-record-table tbody tr:not(.group-row),
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) { display:flex; flex-direction:column; position:relative; margin:10px 8px 14px; overflow:hidden; border:1px solid var(--border2); border-radius:12px; background:var(--surface); box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row) > td,
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td,
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td { display:grid; grid-template-columns:minmax(92px,34%) minmax(0,1fr); gap:8px; align-items:center; width:100%; padding:10px 12px; border-right:0; border-bottom:1px solid var(--border); white-space:normal !important; overflow-wrap:anywhere; }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row) > td:first-child,
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td:first-child,
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td:first-child { position:absolute; z-index:1; top:0; left:0; display:flex; width:48px; height:54px; justify-content:center; padding:0; border:0; background:var(--surface3); }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row) > td:nth-child(2),
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td:nth-child(2),
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td:nth-child(2) { display:flex; min-height:54px; padding:10px 10px 10px 60px; background:var(--surface3); color:var(--text); font-family:var(--mono); font-size:13px; font-weight:700; }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row) > td[data-label]:not(:first-child):not(:nth-child(2)):not(:last-child)::before,
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td[data-label]:not(:first-child):not(:nth-child(2)):not(:last-child)::before,
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td[data-label]:not(:first-child):not(:nth-child(2)):not(:last-child)::before { content:attr(data-label); color:var(--muted); font-size:12px; font-weight:600; }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row) > td:last-child,
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td:last-child,
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td:last-child { display:flex; justify-content:center; gap:8px; padding:10px 12px; border-bottom:0; background:var(--surface3); }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row) > td:last-child::before,
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td:last-child::before,
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td:last-child::before { content:attr(data-label); align-self:center; margin-right:auto; color:var(--muted); font-size:12px; font-weight:600; }
+  #view-inventory table.mobile-record-table tbody tr:not(.group-row) > td:last-child button,
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td:last-child button,
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td:last-child button { flex:1; min-height:40px; }
+  #view-inventory table.mobile-record-table tbody tr.group-row,
+  #view-psu table.mobile-record-table tbody tr.group-row,
+  #view-apsu table.mobile-record-table tbody tr.group-row { display:block; margin:8px; }
+  #view-inventory table.mobile-record-table tbody tr.group-row > td,
+  #view-psu table.mobile-record-table tbody tr.group-row > td,
+  #view-apsu table.mobile-record-table tbody tr.group-row > td { display:block; width:100%; border:1px solid var(--border); border-radius:8px; }
+  #view-inventory table.mobile-record-table tbody tr.mobile-table-message-row,
+  #view-psu table.mobile-record-table tbody tr.mobile-table-message-row,
+  #view-apsu table.mobile-record-table tbody tr.mobile-table-message-row { display:block; margin:8px; border:0; box-shadow:none; overflow:visible; }
+  #view-inventory table.mobile-record-table tbody tr.mobile-table-message-row > td,
+  #view-psu table.mobile-record-table tbody tr.mobile-table-message-row > td,
+  #view-apsu table.mobile-record-table tbody tr.mobile-table-message-row > td { position:static !important; display:block !important; width:100% !important; height:auto !important; border:0; background:transparent; }
+  .pagination { padding:8px 10px; gap:8px; flex-wrap:wrap; }
+  .page-info { flex:1 1 100%; }
+  .page-btns { max-width:100%; overflow-x:auto; }
+
+  #view-psu, #view-apsu { padding:12px !important; }
+  #view-psu > div:first-child, #view-apsu > div:first-child { flex-wrap:wrap; gap:8px; }
+  #view-psu .toolbar, #view-apsu .toolbar { flex-wrap:nowrap !important; overflow-x:auto; overflow-y:hidden; padding:8px 0 10px !important; gap:6px; -webkit-overflow-scrolling:touch; }
+  #view-psu .search-box, #view-apsu .search-box { flex:0 0 min(48vw,320px) !important; min-width:180px; max-width:none !important; }
+  #view-psu .toolbar .filter, #view-apsu .toolbar .filter,
+  #view-psu .toolbar .btn, #view-apsu .toolbar .btn { flex:none; white-space:nowrap; }
+  .sidebar-psu-breakdown:not(.active) { display:none !important; }
+  .sidebar-psu-breakdown.active { display:contents !important; }
+  .sidebar-psu-breakdown .psu-bd-card { width:112px; min-width:112px; height:52px; padding:4px 8px; }
+  .sidebar-psu-breakdown .psu-bd-val { font-size:16px; line-height:1.2; }
+  .sidebar-psu-breakdown .psu-bd-lab { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; }
+  .sidebar-psu-breakdown .psu-bd-bar { display:none; }
+  .psu-bd-card { min-width:0; padding:8px 10px; }
+  .psu-bd-card .psu-bd-lab { line-height:1.25; }
+  #view-psu table.mobile-record-table tbody tr:not(.group-row) > td:nth-child(2),
+  #view-apsu table.mobile-record-table tbody tr:not(.group-row) > td:nth-child(2) { font-size:18px; line-height:1.3; font-weight:800; }
+  #psuSelectedBar, #apsuSelectedBar { margin:0 0 8px; flex-wrap:wrap; gap:7px; }
+  #psuContent, #apsuContent { width:100%; }
+  .psu-table-scroll { width:100%; -webkit-overflow-scrolling:touch; }
+  .psu-table-scroll table { min-width:760px; }
+
+  .dashboard-page { padding:12px; }
+  .dashboard-header { align-items:flex-start; gap:10px; }
+  .dashboard-controls { width:100%; }
+  .dashboard-controls select { flex:1; min-width:0 !important; }
+  .dashboard-report-actions { width:100%; }
+  .dashboard-report-actions .btn { flex:1 1 auto; justify-content:center; }
+  .dashboard-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .dashboard-stat-card { padding:10px; }
+  .dashboard-stat-value { font-size:20px; }
+  .dashboard-section { padding:10px; }
+  .dashboard-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .dashboard-table { min-width:620px; }
+  #minerStats, #mirfabdStats { grid-template-columns:1fr !important; gap:10px !important; }
+
+  #view-audit, #view-miner, #view-mirfabd, #view-masterbd, #view-monitor, #view-mirfamonitor,
+  #view-hosting, #view-mirfahosting, #view-pool, #view-mirfapool, #view-staff { padding:12px !important; }
+  #view-audit > div:first-child, #view-miner > div:first-child, #view-mirfabd > div:first-child,
+  #view-masterbd > div:first-child, #view-monitor > div:first-child, #view-hosting > div:first-child { flex-wrap:wrap; }
+  .audit-row { grid-template-columns:1fr 1fr; gap:6px 10px; }
+
+  .modal-overlay { align-items:center; padding:8px; }
+  .modal { width:100%; max-width:100% !important; max-height:calc(100dvh - 16px); border-radius:12px; }
+  .modal-header { padding:14px 16px 12px; gap:8px; }
+  .modal-header h3 { font-size:15px; }
+  .modal-body { padding:14px 16px; }
+  .modal-footer { padding:12px 16px; flex-wrap:wrap; gap:7px; }
+  .auth-wrap { padding:12px; }
+  .auth-card { padding:24px 20px; }
+  .form-input, .search-box input, select.filter { font-size:16px !important; }
+  .btn { min-height:38px; justify-content:center; }
+  .btn-sm { min-height:36px; }
+  #editModal .modal-body > div[style*="grid-template-columns"] { grid-template-columns:1fr !important; gap:0 !important; }
+  #dashboardReportModal .dashboard-report-modal { max-width:calc(100vw - 16px) !important; max-height:calc(100dvh - 16px); }
+  .toast-container { left:10px; right:10px; bottom:10px; }
+  .toast { min-width:0; width:100%; }
+  .table-wrap, .psu-table-scroll, .dashboard-table-wrap { touch-action:pan-x pan-y pinch-zoom; }
+  #app .content > div:not(.hidden) table, #dashboardReportMount table { zoom:var(--mobile-table-zoom,1); }
+  .mobile-table-zoom { position:fixed; right:12px; bottom:12px; z-index:90; display:none; align-items:center; gap:4px; padding:5px; border:1px solid var(--border2); border-radius:24px; background:var(--surface); box-shadow:0 4px 16px rgba(0,0,0,.3); }
+  .mobile-table-zoom:not(.hidden) { display:flex; }
+  .mobile-table-zoom button { width:38px; height:38px; border:0; border-radius:50%; background:var(--surface3); color:var(--text); font-size:21px; cursor:pointer; }
+  .mobile-table-zoom span { min-width:48px; text-align:center; color:var(--text); font-size:12px; font-variant-numeric:tabular-nums; }
+}
+
+/* Miner Monitoring tables and mobile cards */
+.monitor-worker-table th,
+.monitor-worker-table td { text-align:center !important; }
+.monitor-worker-table .share-age { color:#fff; white-space:nowrap; }
+body.light .monitor-worker-table .share-age { color:#000; }
+@media (max-width:640px) {
+  #monitorStats, #mirfaMonitorStats {
+    display:flex !important;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    gap:8px !important;
+    padding:2px 2px 8px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  #monitorStats .stat-card, #mirfaMonitorStats .stat-card {
+    flex:0 0 120px;
+    width:120px !important;
+    min-width:120px;
+    margin-bottom:0;
+    scroll-snap-align:start;
+  }
+}
+
+@media (max-width:760px) {
+  #view-inventory > .inventory-actions,
+  #view-inventory > div:first-child .inventory-actions {
+    display:flex;
+    flex-wrap:nowrap !important;
+    overflow-x:auto;
+    gap:6px !important;
+    width:100%;
+    padding-bottom:4px;
+    -webkit-overflow-scrolling:touch;
+  }
+  #view-inventory .inventory-actions .btn { flex:0 0 auto; white-space:nowrap; }
+  #view-inventory .toolbar {
+    flex-wrap:nowrap;
+    gap:5px;
+    padding:8px !important;
+  }
+  #view-inventory .toolbar-search {
+    flex:1 1 0;
+    min-width:0;
+    width:auto;
+  }
+  #view-inventory .toolbar-search input {
+    min-width:0;
+    min-height:34px;
+    padding:6px 6px 6px 25px;
+    font-size:12px !important;
+  }
+  #view-inventory .toolbar-search .search-icon { left:6px; font-size:11px; }
+  #view-inventory .toolbar-menu { position:static; flex:0 0 auto; }
+  #view-inventory .toolbar-menu > summary {
+    white-space:nowrap;
+    padding:7px 5px;
+    min-height:34px;
+    font-size:11px;
+  }
+  #view-inventory .toolbar-menu-panel {
+    top:calc(100% + 4px);
+    left:auto;
+    right:8px;
+    max-width:calc(100vw - 16px);
+  }
+  #view-inventory .inventory-group-controls {
+    flex-wrap:nowrap !important;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  #view-inventory .inventory-group-controls > * { flex:0 0 auto; }
+  #view-inventory #groupByPills { flex-wrap:nowrap !important; }
+}
 </style>
 </head>
 <body>
 
 <!-- AUTH -->
 <div class="auth-wrap" id="authWrap">
+  <div class="login-sparkles" aria-hidden="true"></div>
   <div class="auth-card">
     <div class="auth-logo">Mining<span>Ops</span></div>
     <div class="auth-sub">Mining inventory &amp; team access</div>
@@ -403,6 +749,12 @@
     </div>
   </div>
 
+  <div id="mobileTableZoom" class="mobile-table-zoom hidden" aria-label="Table zoom controls">
+    <button type="button" onclick="adjustTableZoom(-0.1)" aria-label="Zoom tables out">−</button>
+    <span id="mobileTableZoomLabel">100%</span>
+    <button type="button" onclick="adjustTableZoom(0.1)" aria-label="Zoom tables in">+</button>
+  </div>
+
   <div class="main">
     <!-- SIDEBAR -->
     <div class="sidebar">
@@ -433,6 +785,7 @@
           <button class="nav-item" id="nav-pool" onclick="switchView('pool')">
             <span class="nav-icon">📡</span> madZ-Pool Monitor
           </button>
+          <div id="sidebarMinerCardsMadz" style="display:contents;">
           <div class="stat-card green clickable" style="margin-top:10px;" onclick="openSidebarStat('madz','mining','⚡ Mining')" title="Show matching rows">
             <div class="stat-val" id="stat-mining-madz">—</div>
             <div class="stat-lab">Mining</div>
@@ -454,6 +807,9 @@
             <div class="stat-val" id="stat-pending-madz">—</div>
             <div class="stat-lab">⬆ Pending Upload</div>
           </div>
+          </div>
+          <div id="psuSidebarBreakdown" class="sidebar-psu-breakdown" style="display:none;"></div>
+          <div id="apsuSidebarBreakdown" class="sidebar-psu-breakdown" style="display:none;"></div>
         </div>
         <div id="sidebarSite-mirfa" style="display:none;">
           <button class="nav-item" id="nav-mirfa" onclick="switchView('mirfa')">
@@ -471,6 +827,7 @@
           <button class="nav-item" id="nav-mirfamonitor" onclick="switchView('mirfamonitor')">
             <span class="nav-icon">🖥</span> Mirfa-Miner Monitoring
           </button>
+          <div id="sidebarMinerCardsMirfa" style="display:contents;">
           <div class="stat-card green clickable" style="margin-top:10px;" onclick="openSidebarStat('mirfa','mining','⚡ Mining')" title="Show matching rows">
             <div class="stat-val" id="stat-mining-mirfa">—</div>
             <div class="stat-lab">Mining</div>
@@ -492,10 +849,14 @@
             <div class="stat-val" id="stat-pending-mirfa">—</div>
             <div class="stat-lab">⬆ Pending Upload</div>
           </div>
+          </div>
         </div>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-label">General</div>
+        <button class="nav-item" id="nav-dashboard" onclick="switchView('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
         <button class="nav-item" id="nav-masterbd" onclick="switchView('masterbd')">
           <span class="nav-icon">📈</span> Master Breakdown
         </button>
@@ -515,6 +876,53 @@
     <!-- CONTENT -->
     <div class="content">
 
+      <!-- DASHBOARD VIEW -->
+      <div id="view-dashboard" class="hidden dashboard-page">
+        <div class="dashboard-header">
+          <div>
+            <h2 style="color:#fff;margin:0 0 4px;">Dashboard</h2>
+            <p style="color:var(--muted);font-size:12px;margin:0;">Miner totals follow each site’s existing status breakdown. PSUs are listed separately for MadZ.</p>
+          </div>
+          <div class="dashboard-controls">
+            <label for="dashboardSiteFilter" style="color:var(--muted);font-size:12px;">Site</label>
+            <select id="dashboardSiteFilter" class="filter" onchange="renderDashboard()" style="min-width:140px;">
+              <option value="both" selected>Both sites</option>
+              <option value="madz">MadZ</option>
+              <option value="mirfa">Mirfa</option>
+            </select>
+            <div class="dashboard-report-actions">
+              <button class="btn btn-secondary" onclick="openDashboardReport('breakdown')">Breakdown</button>
+              <button class="btn btn-secondary" onclick="openDashboardReport('antsentry')">Antsentry Report</button>
+              <button class="btn btn-secondary" onclick="dashboardBrowseInventory()">Browse inventory</button>
+            </div>
+          </div>
+        </div>
+        <div id="dashboardMetrics" class="dashboard-metrics"></div>
+        <div id="dashboardStatusBySite" style="margin-bottom:16px;"></div>
+        <div id="dashboardMinerBreakdown" class="dashboard-miner-grid"></div>
+        <section id="dashboardPsuSection" class="dashboard-section"></section>
+      </div>
+
+      <div class="modal-overlay hidden" id="dashboardReportModal" onclick="if(event.target===this)closeDashboardReport()">
+        <div class="modal dashboard-report-modal" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 id="dashboardReportTitle">Dashboard report</h3>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label for="dashboardReportSite" style="font-size:12px;color:var(--muted);">Site</label>
+              <select id="dashboardReportSite" class="filter dashboard-report-site" onchange="updateDashboardReportSite()">
+                <option value="both">Both sites</option>
+                <option value="madz">MadZ</option>
+                <option value="mirfa">Mirfa</option>
+              </select>
+              <button class="modal-close" onclick="closeDashboardReport()" aria-label="Close report">✕</button>
+            </div>
+          </div>
+          <div class="modal-body">
+            <div id="dashboardReportMount"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- INVENTORY VIEW -->
       <div id="view-inventory" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px 0;flex-wrap:wrap;">
@@ -522,53 +930,68 @@
             <h2 id="invHeading" style="color:#fff;margin:0 0 4px;">madZ Inventory</h2>
             <p id="invSub" style="color:var(--muted);font-size:12px;margin:0;">Main mining fleet · Mirfa excluded</p>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div class="inventory-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="showAddModal()">+ Add Miner</button>
             <button class="btn btn-primary" onclick="openBulkModal()">+ Bulk Add</button>
             <button class="btn btn-primary" id="swapBtnTop" onclick="openSwapModal()">↔ Swap Miner</button>
             <button class="btn btn-primary" id="importInvBtn" onclick="openInvImport()" title="Admin only — import main fleet from Excel" style="display:none;">⬆ Import</button>
             <button class="btn btn-primary" id="mirfaImportBtn" onclick="openMirfaImport()" title="Admin only — import Mirfa miners from Excel" style="display:none;">⬆ Import Mirfa</button>
-            <button class="btn btn-secondary" onclick="exportMainDbChanges()" title="Copy changed serials in main-DB format">⬆ Export Changes (Main DB)</button>
             <button class="btn btn-secondary" onclick="loadInventory()">↻ Refresh</button>
           </div>
         </div>
         <div class="toolbar">
-          <div class="search-box">
+          <div class="search-box toolbar-search">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="Search serial, model, location... or paste multiple serials from Excel" oninput="applyFilters()">
+            <input type="text" id="searchInput" placeholder="Search serial, model, location, or paste serials" oninput="applyFilters()">
           </div>
-          <select class="filter" id="filterStatus" onchange="applyFilters()">
-            <option value="">All Statuses</option>
-            <option value="mining">Mining</option>
-            <option value="warehouse">Warehouse</option>
-            <option value="repair">For Repair</option>
-            <option value="diagnosis">For Diagnosis</option>
-            <option value="ready">Ready For Deployment</option>
-          </select>
-          <select class="filter" id="filterModel" onchange="applyFilters()">
-            <option value="">All Models</option>
-          </select>
-          <select class="filter" id="filterContainer" onchange="applyFilters()">
-            <option value="">All Containers</option>
-          </select>
-          <select class="filter" id="filterTank" onchange="applyFilters()">
-            <option value="">All Tanks</option>
-          </select>
-          <select class="filter" id="filterPosition" onchange="applyFilters()">
-            <option value="">All Positions</option>
-          </select>
-          <select class="filter" id="filterUploaded" onchange="applyFilters()">
-            <option value="">All Upload Status</option>
-            <option value="pending">⬆ Pending Upload</option>
-            <option value="uploaded">✓ Uploaded</option>
-          </select>
-          <button class="btn btn-secondary btn-sm" onclick="clearFilters()">✕ Clear</button>
-          <button class="btn btn-secondary btn-sm" onclick="fitTable(document.querySelector('#view-inventory table.excel-table'))" title="Auto-fit all columns like double-click in Excel">⇔ Fit Columns</button>
-          <button class="btn btn-secondary btn-sm" id="madzExportBtn" onclick="exportExcel()" title="Export main fleet inventory to Excel" style="display:none;">⬇ Export Excel</button>
-          <button class="btn btn-secondary btn-sm" id="mirfaExportBtn" onclick="exportExcel()" title="Export Mirfa inventory to Excel" style="display:none;">⬇ Export Excel</button>
+          <details class="toolbar-menu" id="inventoryFiltersMenu">
+            <summary class="btn btn-secondary">Filters <span id="inventoryFilterCount"></span> ▾</summary>
+            <div class="toolbar-menu-panel toolbar-filter-panel">
+              <label>Status<select class="filter" id="filterStatus" onchange="applyFilters()">
+                <option value="">All Statuses</option><option value="mining">Mining</option><option value="warehouse">Warehouse</option><option value="repair">For Repair</option><option value="diagnosis">For Diagnosis</option><option value="ready">Ready For Deployment</option>
+              </select></label>
+              <label>Model<select class="filter" id="filterModel" onchange="applyFilters()"><option value="">All Models</option></select></label>
+              <label>Container<select class="filter" id="filterContainer" onchange="applyFilters()"><option value="">All Containers</option></select></label>
+              <label>Tank<select class="filter" id="filterTank" onchange="applyFilters()"><option value="">All Tanks</option></select></label>
+              <label>Position<select class="filter" id="filterPosition" onchange="applyFilters()"><option value="">All Positions</option></select></label>
+              <label>Upload status<select class="filter" id="filterUploaded" onchange="applyFilters()">
+                <option value="">All Upload Status</option><option value="pending">⬆ Pending Upload</option><option value="uploaded">✓ Uploaded</option>
+              </select></label>
+              <button class="btn btn-secondary btn-sm" id="clearFiltersBtn" onclick="clearFilters()" style="display:none;">✕ Reset filters</button>
+            </div>
+          </details>
+          <details class="toolbar-menu" id="inventoryColumnsMenu">
+            <summary class="btn btn-secondary">Columns ▾</summary>
+            <div class="toolbar-menu-panel toolbar-columns-panel">
+              <div class="toolbar-menu-title">Show or hide columns</div>
+              <div class="toolbar-column-list">
+                <label><input type="checkbox" data-inventory-column="1" checked onchange="setInventoryColumnVisibility(1,this.checked)"> Serial</label>
+                <label><input type="checkbox" data-inventory-column="2" checked onchange="setInventoryColumnVisibility(2,this.checked)"> Model</label>
+                <label><input type="checkbox" data-inventory-column="3" checked onchange="setInventoryColumnVisibility(3,this.checked)"> Location</label>
+                <label><input type="checkbox" data-inventory-column="4" checked onchange="setInventoryColumnVisibility(4,this.checked)"> Status</label>
+                <label><input type="checkbox" data-inventory-column="5" checked onchange="setInventoryColumnVisibility(5,this.checked)"> Container</label>
+                <label><input type="checkbox" data-inventory-column="6" checked onchange="setInventoryColumnVisibility(6,this.checked)"> Tank</label>
+                <label><input type="checkbox" data-inventory-column="7" checked onchange="setInventoryColumnVisibility(7,this.checked)"> Position</label>
+                <label><input type="checkbox" data-inventory-column="8" checked onchange="setInventoryColumnVisibility(8,this.checked)"> Updated by</label>
+                <label><input type="checkbox" data-inventory-column="9" checked onchange="setInventoryColumnVisibility(9,this.checked)"> Upload status</label>
+                <label><input type="checkbox" data-inventory-column="10" checked onchange="setInventoryColumnVisibility(10,this.checked)"> Time</label>
+                <label><input type="checkbox" data-inventory-column="11" checked onchange="setInventoryColumnVisibility(11,this.checked)"> Actions</label>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="resetInventoryColumns()" style="margin:0 0 8px;">Show all columns</button>
+              <button class="btn btn-secondary btn-sm" onclick="fitTable(document.querySelector('#view-inventory table.excel-table'))" title="Auto-fit visible columns">⇔ Fit visible columns</button>
+            </div>
+          </details>
+          <details class="toolbar-menu" id="inventoryExportMenu">
+            <summary class="btn btn-secondary">Export ▾</summary>
+            <div class="toolbar-menu-panel toolbar-export-panel">
+              <button class="btn btn-secondary btn-sm" id="madzExportBtn" onclick="exportExcel()" title="Export main fleet inventory to Excel" style="display:none;">⬇ Export Excel</button>
+              <button class="btn btn-secondary btn-sm" id="mirfaExportBtn" onclick="exportExcel()" title="Export Mirfa inventory to Excel" style="display:none;">⬇ Export Excel</button>
+              <button class="btn btn-secondary btn-sm" onclick="exportMainDbChanges()" title="Copy changed serials in main-DB format">⬆ Export Changes (Main DB)</button>
+            </div>
+          </details>
         </div>
 
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 20px 12px;">
+        <div class="inventory-group-controls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 20px 12px;">
           <span style="font-size:12px;color:var(--muted);font-weight:600;">Group By:</span>
           <div id="groupByPills" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
           <select class="filter" id="groupByAdd" onchange="addGroupLevel(this.value); this.value='';" style="font-size:12px;">
@@ -593,7 +1016,7 @@
         </div>
 
         <div class="table-wrap">
-          <table class="excel-table">
+          <table class="excel-table mobile-record-table">
             <thead>
               <tr id="invHeaderRow">
                 <th style="width:40px;"><input type="checkbox" class="cb" id="selectAll" onchange="toggleSelectAll(this)"></th>
@@ -617,13 +1040,26 @@
         </div>
         <div class="pagination">
           <div class="page-info" id="pageInfo">—</div>
+          <label class="page-size-control" for="pageSizeSelect">Rows per page
+            <select id="pageSizeSelect" onchange="changePageSize(this.value)">
+              <option value="100" selected>100</option>
+              <option value="500">500</option>
+              <option value="1000">1,000</option>
+              <option value="2000">2,000</option>
+              <option value="3000">3,000</option>
+              <option value="4000">4,000</option>
+              <option value="5000">5,000</option>
+            </select>
+          </label>
           <div class="page-btns" id="pageBtns"></div>
         </div>
-        <div id="mirfaImport" class="hidden" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:0 20px 20px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div id="mirfaImport" class="modal-overlay hidden">
+          <div class="modal inventory-import-modal">
+          <div class="modal-header">
             <h3 style="color:#fff;margin:0;">Import Mirfa Miners <span style="color:var(--amber);font-size:12px;">(Admin only)</span></h3>
             <button class="btn btn-secondary btn-sm" onclick="document.getElementById('mirfaImport').classList.add('hidden')">✕</button>
           </div>
+          <div class="modal-body">
           <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">Upload an .xlsx — each row: <strong style="font-family:var(--mono);color:var(--amber);">asset type / serial / model / location / status</strong> (or <strong>serial / model / location / status</strong>). Asset Type is set to <strong>Mirfa Miner</strong> automatically.</p>
           <div class="drop-zone" id="mirfaDropZone" onclick="document.getElementById('mirfaFileInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropMirfaFile(event)">
             <div class="dz-icon">📂</div>
@@ -640,16 +1076,20 @@
               </div>
             </div>
             <div id="mirfaImportStats" style="display:flex;gap:12px;margin-bottom:12px;"></div>
-            <div style="overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);">
-              <table style="width:100%;"><thead><tr id="mirfaPreviewHeaders"></tr></thead><tbody id="mirfaPreviewBody"></tbody></table>
+            <div class="import-preview-table-wrap">
+              <table class="import-preview-table"><thead><tr id="mirfaPreviewHeaders"></tr></thead><tbody id="mirfaPreviewBody"></tbody></table>
             </div>
           </div>
+          </div>
+          </div>
         </div>
-        <div id="invImport" class="hidden" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:0 20px 20px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div id="invImport" class="modal-overlay hidden">
+          <div class="modal inventory-import-modal">
+          <div class="modal-header">
             <h3 style="color:#fff;margin:0;">Import Inventory <span style="color:var(--amber);font-size:12px;">(Admin only)</span></h3>
             <button class="btn btn-secondary btn-sm" onclick="document.getElementById('invImport').classList.add('hidden')">✕</button>
           </div>
+          <div class="modal-body">
           <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">Upload an .xlsx — each row: <strong style="font-family:var(--mono);color:var(--amber);">asset type / serial / model / location / status</strong>.</p>
           <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
             <div class="dz-icon">📂</div>
@@ -675,9 +1115,11 @@
                 <div id="importProgressBar" style="height:100%;width:0%;background:var(--amber);transition:width .2s;"></div>
               </div>
             </div>
-            <div style="overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);">
-              <table style="width:100%;"><thead><tr id="previewHeaders" style="background:var(--surface2);"></tr></thead><tbody id="previewBody"></tbody></table>
+            <div class="import-preview-table-wrap">
+              <table class="import-preview-table"><thead><tr id="previewHeaders"></tr></thead><tbody id="previewBody"></tbody></table>
             </div>
+          </div>
+          </div>
           </div>
         </div>
       </div>
@@ -777,20 +1219,13 @@
       </div>
 
       <!-- XP-PSU INVENTORY VIEW -->
-      <div id="view-psu" class="hidden" style="padding:24px;overflow-y:auto;">
+      <div id="view-psu" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding:24px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
           <h2 style="color:#fff;">XP-PSU Inventory</h2>
-          <div style="display:flex;gap:10px;">
-            <button class="btn btn-secondary" onclick="openPsuImport()">⬆ Import</button>
-            <button class="btn btn-secondary" onclick="openPsuBulkModal()">📥 Bulk Add</button>
-            <button class="btn btn-secondary" onclick="openPsuSwapModal()">🔁 Swap</button>
-            <button class="btn btn-secondary" onclick="renderPsuInventory()">↻ Refresh</button>
-            <button class="btn btn-primary" onclick="exportPsuInventory()">⬇ Export</button>
-          </div>
         </div>
         <p style="color:var(--muted);margin-bottom:16px;">Bitmain APW power supplies · Serial · Model · Type · Location · Status</p>
         <div class="toolbar" style="padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--border);background:transparent;">
-          <div class="search-box" style="max-width:420px;">
+          <div class="search-box" style="flex:1 1 260px;min-width:200px;max-width:none;">
             <span class="search-icon">🔍</span>
             <input type="text" id="psuSearchInput" placeholder="Search serial, model, location... or paste multiple serials from Excel" oninput="renderPsuInventory()">
           </div>
@@ -799,8 +1234,12 @@
           </select>
           <button class="btn btn-secondary btn-sm" onclick="clearPsuSearch()">✕ Clear</button>
           <button class="btn btn-secondary btn-sm" onclick="fitTable(document.querySelector('#psuContent table'))" title="Auto-fit all columns like double-click in Excel">⇔ Fit Columns</button>
+          <button class="btn btn-secondary btn-sm" onclick="openPsuImport()">⬆ Import</button>
+          <button class="btn btn-secondary btn-sm" onclick="openPsuBulkModal()">📥 Bulk Add</button>
+          <button class="btn btn-secondary btn-sm" onclick="openPsuSwapModal()">🔁 Swap</button>
+          <button class="btn btn-secondary btn-sm" onclick="renderPsuInventory()">↻ Refresh</button>
+          <button class="btn btn-primary btn-sm" onclick="exportPsuInventory()">⬇ Export</button>
         </div>
-        <div id="psuBreakdown" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;"></div>
         <div id="psuSelectedBar" class="selected-bar hidden">
           <span id="psuSelectedCount">0 selected</span>
           <button class="btn btn-secondary btn-sm" onclick="editSelectedPsu()">✏ Edit Selected</button>
@@ -839,20 +1278,13 @@
       </div>
 
       <!-- AVALON-PSU INVENTORY VIEW -->
-      <div id="view-apsu" class="hidden" style="padding:24px;overflow-y:auto;">
+      <div id="view-apsu" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding:24px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
           <h2 style="color:#fff;">Avalon-PSU Inventory</h2>
-          <div style="display:flex;gap:10px;">
-            <button class="btn btn-secondary" onclick="openApsuImport()">⬆ Import</button>
-            <button class="btn btn-secondary" onclick="openApsuBulkModal()">📥 Bulk Add</button>
-            <button class="btn btn-secondary" onclick="openApsuSwapModal()">🔁 Swap</button>
-            <button class="btn btn-secondary" onclick="renderApsuInventory()">↻ Refresh</button>
-            <button class="btn btn-primary" onclick="exportApsuInventory()">⬇ Export</button>
-          </div>
         </div>
         <p style="color:var(--muted);margin-bottom:16px;">Avalon PSU power supplies · Serial · Model · Type · Location · Status</p>
         <div class="toolbar" style="padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--border);background:transparent;">
-          <div class="search-box" style="max-width:420px;">
+          <div class="search-box" style="flex:1 1 260px;min-width:200px;max-width:none;">
             <span class="search-icon">🔍</span>
             <input type="text" id="apsuSearchInput" placeholder="Search serial, model, location... or paste multiple serials from Excel" oninput="renderApsuInventory()">
           </div>
@@ -861,8 +1293,12 @@
           </select>
           <button class="btn btn-secondary btn-sm" onclick="clearApsuSearch()">✕ Clear</button>
           <button class="btn btn-secondary btn-sm" onclick="fitTable(document.querySelector('#apsuContent table'))" title="Auto-fit all columns like double-click in Excel">⇔ Fit Columns</button>
+          <button class="btn btn-secondary btn-sm" onclick="openApsuImport()">⬆ Import</button>
+          <button class="btn btn-secondary btn-sm" onclick="openApsuBulkModal()">📥 Bulk Add</button>
+          <button class="btn btn-secondary btn-sm" onclick="openApsuSwapModal()">🔁 Swap</button>
+          <button class="btn btn-secondary btn-sm" onclick="renderApsuInventory()">↻ Refresh</button>
+          <button class="btn btn-primary btn-sm" onclick="exportApsuInventory()">⬇ Export</button>
         </div>
-        <div id="apsuBreakdown" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;"></div>
         <div id="apsuSelectedBar" class="selected-bar hidden">
           <span id="apsuSelectedCount">0 selected</span>
           <button class="btn btn-secondary btn-sm" onclick="editSelectedApsu()">✏ Edit Selected</button>
@@ -959,7 +1395,7 @@
       </div>
 
       <!-- POOL MONITOR VIEW -->
-      <div id="view-pool" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
+      <div id="view-pool" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
         <div style="padding:20px 20px 4px;">
           <h2 style="color:#fff;margin-bottom:8px;">Pool Monitor</h2>
           <p style="color:var(--muted);margin-bottom:16px;">Live Foundry pool status — subaccount <strong style="color:var(--amber);">madz</strong> · BTC &nbsp;·&nbsp; <span id="poolUpdatedAt" style="color:var(--muted);font-size:12px;"></span></p>
@@ -1359,8 +1795,8 @@ Asic Miner / AME31LC000P1N4C0A26QG1605 / AvalonMiner 1366IU-150 / 18.9.6 / Minin
     </div>
     <div class="modal-body">
       <p id="statsDetailInfo" style="color:var(--muted);font-size:12px;margin-bottom:12px;"></p>
-      <div style="overflow:auto;max-height:60vh;border:1px solid var(--border);border-radius:var(--radius);">
-        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <div class="stats-detail-wrap" style="overflow:auto;max-height:60vh;border:1px solid var(--border);border-radius:var(--radius);">
+        <table class="stats-detail-table" style="width:100%;border-collapse:collapse;font-size:12px;">
           <thead><tr style="text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.07em;">
             <th style="padding:8px 12px;">Serial</th>
             <th style="padding:8px 12px;">Model</th>
@@ -1390,10 +1826,10 @@ Asic Miner / AME31LC000P1N4C0A26QG1605 / AvalonMiner 1366IU-150 / 18.9.6 / Minin
       <div id="shChips" class="sh-chips"></div>
       <div id="shHash" class="sh-hash"></div>
       <div style="margin-bottom:10px;font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);">Status Timeline</div>
-      <div id="shTimeline" style="max-height:200px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px;margin-bottom:16px;"></div>
+      <div id="shTimeline" class="serial-history-timeline" style="max-height:200px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px;margin-bottom:16px;"></div>
       <div style="margin-bottom:10px;font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);">All Changes</div>
-      <div style="overflow:auto;max-height:40vh;border:1px solid var(--border);border-radius:var(--radius);">
-        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <div class="serial-history-changes" style="overflow:auto;max-height:40vh;border:1px solid var(--border);border-radius:var(--radius);">
+        <table class="serial-history-table" style="width:100%;border-collapse:collapse;font-size:12px;">
           <thead><tr style="text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.07em;">
             <th style="padding:8px 12px;">Time</th>
             <th style="padding:8px 12px;">Field</th>
@@ -1562,6 +1998,7 @@ function mirfaWorkerToIP(name) {
 
 // ── STATE ────────────────────────────────────────────────────
 let allData = [];
+let inventoryLoaded = false;
 let hydroFleet = [];
 let hydroFleetLoadError = '';
 let mirfaHydroFleet = [];
@@ -1574,10 +2011,17 @@ let invExpandedSubValues = new Set(); // exact-text sub-groups currently expande
 let panelGroupCols = []; // ordered list of columns for the multi-level Group By panel
 let panelExpandedPaths = new Set(); // expand/collapse state for panel-driven grouping, keyed by full path string
 let bdCollapsedFamilies = new Set(); // madZ breakdown: families collapsed in the detail table — populated below once MINER_BREAKDOWN exists
+let bdReadyBreakdownExpanded = new Set(); // expanded Ready status details on the madZ Antminer XP family
 let mbCollapsedFamilies = new Set(); // Mirfa breakdown: same, separate page
 let selected = new Set();
 let currentPage = 1;
 let pageSize = 100;
+const inventoryColumnIndexes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+let hiddenInventoryColumns = new Set();
+try {
+  const savedHiddenColumns = JSON.parse(localStorage.getItem('inventoryHiddenColumns') || '[]');
+  hiddenInventoryColumns = new Set(savedHiddenColumns.map(Number).filter(i => inventoryColumnIndexes.includes(i)));
+} catch (e) {}
 // ── MIRFA ─────────────────────────────────────────────────────
 const isMirfa = r => (r.asset_type || '').toLowerCase() === 'mirfa miner';
 let invMirfaMode = false;
@@ -2231,6 +2675,7 @@ async function fetchAllPaginated(table, orderCol) {
 }
 
 async function loadInventory() {
+  inventoryLoaded = false;
   try {
     hydroFleetLoadError = '';
     mirfaHydroFleetLoadError = '';
@@ -2258,6 +2703,7 @@ async function loadInventory() {
     allData = invRows;
     hydroFleet = hydroRows;
     mirfaHydroFleet = mirfaHydroRows;
+    inventoryLoaded = true;
 
     populateFilterOptions();
     updateStats();
@@ -2269,12 +2715,53 @@ async function loadInventory() {
     // navigation to this page no longer triggers its own reload, so this
     // is the one place left that needs to catch it.
     const activeView = typeof getCurrentView === 'function' ? getCurrentView() : null;
+    if (activeView === 'dashboard') renderDashboard();
     if (activeView === 'hosting') renderHostingReport();
     if (activeView === 'mirfahosting') renderMirfaHostingReport();
   } catch(e) {
     document.getElementById('tableBody').innerHTML =
       `<tr class="loading-row"><td colspan="12" style="color:var(--red);">Failed to load: ${e.message}</td></tr>`;
   }
+}
+
+function refreshInventoryViewsFromCache() {
+  const filterIds = ['filterModel', 'filterContainer', 'filterTank', 'filterPosition', 'filterStatus', 'filterUploaded'];
+  const previousFilters = Object.fromEntries(filterIds.map(id => [id, document.getElementById(id)?.value || '']));
+  populateFilterOptions();
+  for (const id of filterIds) {
+    const select = document.getElementById(id);
+    if (select && [...select.options].some(option => option.value === previousFilters[id])) select.value = previousFilters[id];
+  }
+  updateStats();
+  applyFilters();
+  renderActivePsuViews();
+  const activeView = getCurrentView();
+  if (activeView === 'dashboard') renderDashboard();
+  if (activeView === 'miner') renderMinerBreakdown();
+  if (activeView === 'mirfabd') renderMirfaBreakdown();
+  if (activeView === 'masterbd') renderMasterBreakdown();
+  if (activeView === 'hosting') renderHostingReport();
+  if (activeView === 'mirfahosting') renderMirfaHostingReport();
+}
+
+async function syncInventoryAfterMutation({ rows = [], patches = [], deleteIds = [] } = {}) {
+  if (!inventoryLoaded) return loadInventory();
+  const deleted = new Set(deleteIds.map(id => String(id)));
+  if (deleted.size) allData = allData.filter(row => !deleted.has(String(row.id)));
+
+  for (const { ids = [], patch = {} } of patches) {
+    const targets = new Set(ids.map(id => String(id)));
+    for (const row of allData) if (targets.has(String(row.id))) Object.assign(row, patch);
+  }
+  for (const updated of rows) {
+    const index = allData.findIndex(row =>
+      (updated.id != null && String(row.id) === String(updated.id)) ||
+      (updated.serial && String(row.serial).toLowerCase() === String(updated.serial).toLowerCase())
+    );
+    if (index >= 0) allData[index] = { ...allData[index], ...updated };
+    else allData.push(updated);
+  }
+  refreshInventoryViewsFromCache();
 }
 
 function populateFilterOptions() {
@@ -2612,9 +3099,12 @@ function uploadedBadge(v) {
 async function markUploaded(ids) {
   const CHUNK = 300;
   const body = { uploaded: true, last_updated: new Date().toISOString(), updated_by: currentUser ? currentUser.full_name : '' };
+  const rows = [];
   for (let i = 0; i < ids.length; i += CHUNK) {
-    await apiFetch(`inventory?id=in.(${ids.slice(i, i + CHUNK).join(',')})`, { method: 'PATCH', body: JSON.stringify(body) });
+    const changed = await apiFetch(`inventory?id=in.(${ids.slice(i, i + CHUNK).join(',')})`, { method: 'PATCH', body: JSON.stringify(body) });
+    if (Array.isArray(changed)) rows.push(...changed);
   }
+  await syncInventoryAfterMutation({ rows, patches: [{ ids, patch: body }] });
 }
 
 let mainDbPendingRows = [];
@@ -2662,7 +3152,6 @@ async function markMainDbUploaded() {
     toast(`${mainDbPendingRows.length} marked as uploaded`, 'success');
     mainDbPendingRows = [];
     document.getElementById('mainDbModal').classList.add('hidden');
-    loadInventory();
   } catch (e) {
     toast('Marking uploaded failed: ' + (e.message || e), 'error');
     btn.disabled = false;
@@ -2722,6 +3211,28 @@ mbCollapsedFamilies = new Set(Object.keys(MIRFA_BREAKDOWN));
 const FAMILY_COLORS = ['#3b82f6', '#a855f7', '#14b8a6', '#f59e0b', '#ec4899', '#22c55e'];
 function familyColor(index) { return FAMILY_COLORS[index % FAMILY_COLORS.length]; }
 
+const XP_READY_STATUSES = [
+  { label: 'Brand New', key: 'brand new' },
+  { label: 'Ready For Deployment', key: 'ready for deployment' },
+  { label: 'Ready For Deployment - Consolidated', key: 'ready for deployment - consolidated' },
+  { label: 'Ready For Deployment - Repaired', key: 'ready for deployment - repaired' },
+  { label: 'Ready For Deployment - Repaired By Masdar Team', key: 'ready for deployment - repaired by masdar team' }
+];
+function readyStatusKey(value) {
+  return String(value || '').trim().toLowerCase().replace(/\s*-\s*/g, ' - ').replace(/\s+/g, ' ');
+}
+function xpReadyStatusCounts(rows) {
+  const counts = Object.fromEntries(XP_READY_STATUSES.map(status => [status.key, 0]));
+  let otherReady = 0;
+  for (const row of rows) {
+    if (!statusFlags(row).ready) continue;
+    const key = readyStatusKey(row.latest_status);
+    if (Object.prototype.hasOwnProperty.call(counts, key)) counts[key]++;
+    else otherReady++;
+  }
+  return { counts, otherReady };
+}
+
 // Renders a clickable SVG donut chart for a family's Mining/Ready/
 // Diagnosis/Repair split, with a legend beside it. Segments and legend
 // items call the SAME breakdownCardClick(family, status) used by the
@@ -2760,9 +3271,21 @@ function renderFamilyDonut(family, t) {
 
   const legend = segments.map(seg => {
     const pct = total ? Math.round((seg.value / total) * 100) : 0;
-    return `<div style="cursor:pointer;display:flex;align-items:center;gap:6px;" onclick="breakdownCardClick('${escAttrJs(family)}','${seg.status}')">
-      <span style="display:inline-block;width:9px;height:9px;background:${seg.color};border-radius:2px;flex-shrink:0;"></span>
-      <span style="color:var(--text);">${seg.label} <b style="color:var(--text);">${seg.value}</b> <span style="color:var(--text);">(${pct}%)</span></span>
+    const readyDetails = family === 'Antminer s19-XP' && seg.status === 'ready' && t.readyDetails;
+    const detailRows = readyDetails
+      ? XP_READY_STATUSES.map(status => ({ label: status.label, count: readyDetails.counts[status.key] }))
+      : [];
+    if (readyDetails && readyDetails.otherReady) detailRows.push({ label: 'Other Ready Status', count: readyDetails.otherReady });
+    const detailsHtml = detailRows.length
+      ? `<div style="display:grid;gap:2px;margin:3px 0 4px 15px;padding-left:8px;border-left:1px solid var(--border2);font-size:11px;color:var(--text);max-width:260px;">
+          ${detailRows.map(row => `<div style="display:flex;justify-content:space-between;gap:10px;"><span>${escapeHtml(row.label)}</span><b style="color:var(--text);font-family:var(--mono);">${row.count}</b></div>`).join('')}
+        </div>`
+      : '';
+    return `<div>
+      <div style="cursor:pointer;display:flex;align-items:center;gap:6px;" onclick="breakdownCardClick('${escAttrJs(family)}','${seg.status}')">
+        <span style="display:inline-block;width:9px;height:9px;background:${seg.color};border-radius:2px;flex-shrink:0;"></span>
+        <span style="color:var(--text);">${seg.label} <b style="color:var(--text);">${seg.value}</b> <span style="color:var(--text);">(${pct}%)</span></span>
+      </div>${detailsHtml}
     </div>`;
   }).join('');
 
@@ -2830,6 +3353,12 @@ function toggleBdFamily(family) {
   renderMinerBreakdown();
 }
 
+function toggleBdReadyBreakdown(family) {
+  if (bdReadyBreakdownExpanded.has(family)) bdReadyBreakdownExpanded.delete(family);
+  else bdReadyBreakdownExpanded.add(family);
+  renderMinerBreakdown();
+}
+
 function toggleMbFamily(family) {
   if (mbCollapsedFamilies.has(family)) mbCollapsedFamilies.delete(family);
   else mbCollapsedFamilies.add(family);
@@ -2881,6 +3410,8 @@ function renderMinerBreakdown() {
     let famTotal = 0, famM = 0, famR = 0, famD = 0, famRp = 0, famUn = 0, famFs = 0, famSc = 0, famAdv = 0, famF3 = 0;
     let firstInFamily = true;
     const famCollapsed = bdCollapsedFamilies.has(family);
+    const famRecords = allData.filter(r => !isMirfa(r) && models.some(m => modelMatches(r.model, m)));
+    const xpReadyDetails = family === 'Antminer s19-XP' ? xpReadyStatusCounts(famRecords) : null;
     for (const r of rows) {
       famTotal += r.total; famM += r.mining; famR += r.ready; famD += r.diagnosis; famRp += r.repair;
       famUn += r.unrepairable; famFs += r.forScrap; famSc += r.scrapped; famAdv += r.advanceMasdar; famF3 += r.faulty3;
@@ -2891,14 +3422,28 @@ function renderMinerBreakdown() {
       }
       firstInFamily = false;
     }
+    const readyCell = family === 'Antminer s19-XP'
+      ? `<td class="bd-status-num" style="text-align:center;padding:10px 14px;font-family:var(--mono);"><button type="button" onclick="toggleBdReadyBreakdown('Antminer s19-XP')" title="Show Ready status counts" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 6px;">${famR} ${bdReadyBreakdownExpanded.has(family) ? '▾' : '▸'}</button></td>`
+      : snum(famR);
     tbody += `<tr style="background:var(--amber-dim);font-weight:700;border-left:3px solid ${familyColorHex};">
       <td style="padding:10px 14px;cursor:pointer;user-select:none;" onclick="toggleBdFamily('${escAttrJs(family)}')" title="Click to expand/collapse">
         <span style="display:inline-block;width:14px;">${famCollapsed ? '▸' : '▾'}</span>${escapeHtml(family)} Total
       </td>
- ${num(famTotal)}${snum(famR)}${snum(famD)}${snum(famM)}${snum(famRp)}${snum(famUn)}${snum(famFs)}${snum(famSc)}</tr>`;
+ ${num(famTotal)}${readyCell}${snum(famD)}${snum(famM)}${snum(famRp)}${snum(famUn)}${snum(famFs)}${snum(famSc)}</tr>`;
+    if (xpReadyDetails && bdReadyBreakdownExpanded.has(family)) {
+      const details = XP_READY_STATUSES.map(status => ({ label: status.label, count: xpReadyDetails.counts[status.key] }));
+      if (xpReadyDetails.otherReady) details.push({ label: 'Other Ready Status', count: xpReadyDetails.otherReady });
+      for (const detail of details) {
+        tbody += `<tr style="background:var(--surface2);color:var(--muted);">
+          <td style="padding:6px 14px 6px 32px;font-size:12px;">↳ ${escapeHtml(detail.label)}</td>
+          <td></td>
+          <td class="bd-status-num" style="text-align:center;padding:6px 14px;font-family:var(--mono);">${detail.count}</td>
+          <td colspan="6"></td>
+        </tr>`;
+      }
+    }
     gt += famTotal; gm += famM; gr += famR; gd += famD; grp += famRp; gun += famUn; gfs += famFs; gsc += famSc;
-    const famRows = allData.filter(r => !isMirfa(r)).filter(r => models.some(m => modelMatches(r.model, m)));
-    famTotals[family] = { total: famTotal, mining: famM, ready: famR, diagnosis: famD, repair: famRp, unrepairable: famUn, forScrap: famFs, scrapped: famSc, advanceMasdar: famAdv, faulty3: famF3, rows: famRows };
+    famTotals[family] = { total: famTotal, mining: famM, ready: famR, diagnosis: famD, repair: famRp, unrepairable: famUn, forScrap: famFs, scrapped: famSc, advanceMasdar: famAdv, faulty3: famF3, readyDetails: xpReadyDetails, rows: famRecords };
   }
   const noModelRows = allData.filter(r => {
     const t = (r.asset_type || '').toLowerCase();
@@ -3797,6 +4342,127 @@ function exportMirfaBreakdownPdf() {
 }
 
 // ── MASTER BREAKDOWN ──────────────────────────────────────────
+function dashboardMinerRows(site) {
+  const hydroModels = [
+    ...(MINER_BREAKDOWN['Bitmain Hydro'] || []),
+    ...(MIRFA_BREAKDOWN['Bitmain Hydro'] || [])
+  ];
+  const rows = site === 'mirfa'
+    ? allData.filter(isMirfa)
+    : allData.filter(r => !isMirfa(r) && (r.asset_type || '').toLowerCase() === 'asic miner');
+  return rows.filter(r => !hydroModels.some(model => modelMatches(r.model, model)));
+}
+
+const DASHBOARD_STATUS_KEYS = [
+  ['ready', 'Ready'], ['mining', 'Mining'], ['diagnosis', 'For Diagnosis'],
+  ['repair', 'For Repair'], ['unrepairable', 'Unrepairable'],
+  ['forScrap', 'For Scrap'], ['scrapped', 'Scrapped'], ['other', 'Other / Unassigned']
+];
+
+function dashboardStats(site) {
+  const rows = dashboardMinerRows(site);
+  const flags = site === 'mirfa' ? mirfaStatusFlags : statusFlags;
+  const counts = Object.fromEntries(DASHBOARD_STATUS_KEYS.map(([key]) => [key, 0]));
+  rows.forEach(row => {
+    const f = flags(row);
+    const matched = DASHBOARD_STATUS_KEYS.slice(0, 7).find(([key]) => f[key]);
+    counts[matched ? matched[0] : 'other']++;
+  });
+  return { total: rows.length, counts };
+}
+
+function dashboardStatCard(label, value, accent, key) {
+  return `<button type="button" class="dashboard-stat-card" style="--dash-accent:${accent};" onclick="openDashboardStatDetail('${key}')" title="Show matching miners" aria-label="Show ${label} miners: ${value.toLocaleString()}">
+    <span class="dashboard-stat-label">${label}</span><span class="dashboard-stat-value">${value.toLocaleString()}</span></button>`;
+}
+
+function openDashboardStatDetail(key) {
+  const site = document.getElementById('dashboardSiteFilter')?.value || 'both';
+  const sites = site === 'both' ? ['madz', 'mirfa'] : [site];
+  const siteLabel = site === 'both' ? 'Both sites' : site === 'madz' ? 'MadZ' : 'Mirfa';
+  const label = key === 'total' ? 'Total miners' : (DASHBOARD_STATUS_KEYS.find(([status]) => status === key)?.[1] || key);
+  const rows = sites.flatMap(selectedSite => dashboardMinerRows(selectedSite).filter(row => {
+    if (key === 'total') return true;
+    const flags = selectedSite === 'mirfa' ? mirfaStatusFlags(row) : statusFlags(row);
+    if (key === 'other') return !DASHBOARD_STATUS_KEYS.slice(0, 7).some(([status]) => flags[status]);
+    return !!flags[key];
+  }));
+  openStatsDetail(`${label} — ${siteLabel}`, rows);
+}
+
+function dashboardSitePanel(site, title) {
+  const rows = dashboardMinerRows(site);
+  const families = Object.fromEntries(
+    Object.entries(site === 'mirfa' ? MIRFA_BREAKDOWN : MINER_BREAKDOWN)
+      .filter(([family]) => family !== 'Bitmain Hydro')
+  );
+  const assigned = new Set();
+  let body = '';
+  for (const [family, models] of Object.entries(families)) {
+    const familyRows = rows.filter(r => models.some(m => modelMatches(r.model, m)));
+    familyRows.forEach(r => assigned.add(r));
+    body += `<tr class="dashboard-family-row"><td>${family}</td><td class="dashboard-count">${familyRows.length.toLocaleString()}</td></tr>`;
+    for (const model of models) {
+      const n = familyRows.filter(r => modelMatches(r.model, model)).length;
+      if (n) body += `<tr><td style="padding-left:26px;">${model}</td><td class="dashboard-count">${n.toLocaleString()}</td></tr>`;
+    }
+  }
+  const other = rows.filter(r => !assigned.has(r) && String(r.model || '').trim());
+  const missing = rows.filter(r => !String(r.model || '').trim());
+  if (other.length) body += `<tr><td>Other models</td><td class="dashboard-count">${other.length.toLocaleString()}</td></tr>`;
+  if (missing.length) body += `<tr><td>Model not specified</td><td class="dashboard-count">${missing.length.toLocaleString()}</td></tr>`;
+  body += `<tr class="dashboard-total-row"><td>Total miners</td><td class="dashboard-count">${rows.length.toLocaleString()}</td></tr>`;
+  return `<section class="dashboard-section">
+    <h3 class="dashboard-section-title">${title} miner models</h3>
+    <div class="dashboard-table-wrap"><table class="dashboard-table"><thead><tr><th>Model / family</th><th class="dashboard-count">Miners</th></tr></thead><tbody>${body}</tbody></table></div>
+  </section>`;
+}
+
+function dashboardPsuPanel(title, rows) {
+  const statuses = new Map();
+  rows.forEach(r => {
+    const status = String(r.latest_status || '').trim() || 'Unspecified';
+    statuses.set(status, (statuses.get(status) || 0) + 1);
+  });
+  const entries = [...statuses.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  return `<div class="dashboard-psu-card">
+    <h4 style="margin:0 0 9px;color:#fff;font-size:13px;">${title} <span style="color:var(--muted);font-weight:400;">(${rows.length.toLocaleString()} total)</span></h4>
+    ${entries.length ? `<div class="dashboard-table-wrap"><table class="dashboard-table"><thead><tr><th>Status</th><th class="dashboard-count">Units</th></tr></thead><tbody>${entries.map(([status, count]) => `<tr><td>${status}</td><td class="dashboard-count">${count.toLocaleString()}</td></tr>`).join('')}</tbody></table></div>` : '<div style="color:var(--muted);font-size:12px;">No records</div>'}
+  </div>`;
+}
+
+function renderDashboard() {
+  const filter = document.getElementById('dashboardSiteFilter');
+  const site = filter?.value || 'both';
+  const selectedSites = site === 'both' ? ['madz', 'mirfa'] : [site];
+  const stats = Object.fromEntries(selectedSites.map(s => [s, dashboardStats(s)]));
+  const total = selectedSites.reduce((sum, s) => sum + stats[s].total, 0);
+  const summed = Object.fromEntries(DASHBOARD_STATUS_KEYS.map(([key]) => [key, selectedSites.reduce((sum, s) => sum + stats[s].counts[key], 0)]));
+  const colors = { total: '#60a5fa', ready: '#34d399', mining: '#38bdf8', diagnosis: '#f87171', repair: '#fbbf24', unrepairable: '#fb7185', forScrap: '#c084fc', scrapped: '#94a3b8', other: '#64748b' };
+  const metrics = document.getElementById('dashboardMetrics');
+  if (metrics) metrics.innerHTML = dashboardStatCard('Total miners', total, colors.total, 'total') + DASHBOARD_STATUS_KEYS.map(([key, label]) => dashboardStatCard(label, summed[key], colors[key], key)).join('');
+  const statusMount = document.getElementById('dashboardStatusBySite');
+  if (statusMount) {
+    const cols = selectedSites.map(s => `<th class="dashboard-count">${s === 'madz' ? 'MadZ' : 'Mirfa'}</th>`).join('');
+    const combinedHeader = site === 'both' ? '<th class="dashboard-count">Combined</th>' : '';
+    const combinedTotal = site === 'both' ? `<td class="dashboard-count">${total.toLocaleString()}</td>` : '';
+    const body = DASHBOARD_STATUS_KEYS.map(([key, label]) => `<tr><td>${label}</td>${selectedSites.map(s => `<td class="dashboard-count">${stats[s].counts[key].toLocaleString()}</td>`).join('')}</tr>`).join('');
+    statusMount.innerHTML = `<section class="dashboard-section"><h3 class="dashboard-section-title">Status breakdown by site</h3><div class="dashboard-table-wrap"><table class="dashboard-table"><thead><tr><th>Status</th>${cols}${combinedHeader}</tr></thead><tbody>${body}<tr class="dashboard-total-row"><td>Total miners</td>${selectedSites.map(s => `<td class="dashboard-count">${stats[s].total.toLocaleString()}</td>`).join('')}${combinedTotal}</tr></tbody></table></div></section>`;
+  }
+  const minerMount = document.getElementById('dashboardMinerBreakdown');
+  if (minerMount) minerMount.innerHTML = selectedSites.map(s => dashboardSitePanel(s, s === 'madz' ? 'MadZ' : 'Mirfa')).join('');
+  const psuMount = document.getElementById('dashboardPsuSection');
+  if (psuMount) {
+    if (site === 'mirfa') psuMount.innerHTML = '<h3 style="margin:0;color:#fff;font-size:14px;">PSU inventory</h3><p style="color:var(--muted);font-size:12px;margin-bottom:0;">PSU inventory is currently recorded for MadZ.</p>';
+    else psuMount.innerHTML = `<h3 class="dashboard-section-title">MadZ PSU inventory</h3><div class="dashboard-psu-grid">${dashboardPsuPanel('Antminer PSUs', psuRecords())}${dashboardPsuPanel('Avalon PSUs', apsuRecords())}</div>`;
+  }
+}
+
+function dashboardBrowseInventory() {
+  const site = document.getElementById('dashboardSiteFilter')?.value || 'both';
+  switchView(site === 'mirfa' ? 'mirfa' : 'inventory');
+}
+
 function renderMasterBreakdown() {
   const el = document.getElementById('masterbdContent');
   if (!el) return;
@@ -4222,6 +4888,7 @@ async function deleteAssetsByIds(ids) {
     });
     ok += (typeof deletedCount === 'number' ? deletedCount : chunk.length);
   }
+  await syncInventoryAfterMutation({ deleteIds: ids });
   return ok;
 }
 
@@ -4234,7 +4901,6 @@ async function deleteSelectedPsu() {
     await deleteAssetsByIds([...psuSelected]);
     toast(`${count} PSU${count === 1 ? '' : 's'} deleted`, 'success');
     psuSelected.clear();
-    await loadInventory();
     renderPsuInventory();
   } catch (e) {
     toast('Delete failed: ' + e.message, 'error');
@@ -4302,7 +4968,7 @@ function psuStatusBadge(status) {
 }
 
 function renderPsuBreakdown() {
-  const el = document.getElementById('psuBreakdown');
+  const el = document.getElementById('psuSidebarBreakdown');
   if (!el) return;
   const all = psuRecords();
   const defs = [
@@ -4393,9 +5059,9 @@ function renderPsuInventory() {
   }
   const arrow = col => psuSortCol === col ? (psuSortDir === 'asc' ? ' ↑' : ' ↓') : '';
   el.innerHTML = `
-    <div style="color:var(--muted);font-size:12px;margin-bottom:10px;">${rows.length} PSU${rows.length === 1 ? '' : 's'} found${psuGroupCol ? ` · grouped by ${psuGroupCol === 'latest_status' ? 'Status' : psuGroupCol[0].toUpperCase() + psuGroupCol.slice(1)} — double-click the header again to ungroup` : ' · double-click a header to group'}</div>
-    <div style="overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);">
-      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <div style="color:var(--muted);font-size:12px;margin-bottom:10px;flex-shrink:0;">${rows.length} PSU${rows.length === 1 ? '' : 's'} found${psuGroupCol ? ` · grouped by ${psuGroupCol === 'latest_status' ? 'Status' : psuGroupCol[0].toUpperCase() + psuGroupCol.slice(1)} — double-click the header again to ungroup` : ' · double-click a header to group'}</div>
+    <div class="psu-table-scroll">
+      <table class="mobile-record-table" style="width:100%;border-collapse:collapse;font-size:13px;">
         <thead><tr style="text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.07em;">
           <th style="padding:10px 14px;width:40px;"><input type="checkbox" class="cb" id="psuSelectAll" ${allChecked ? 'checked' : ''} onchange="togglePsuSelectAll(this)"></th>
           <th style="padding:10px 14px;cursor:pointer;user-select:none;" onclick="psuSortBy('serial')" title="Click to sort">Serial${arrow('serial')}</th>
@@ -4410,6 +5076,7 @@ function renderPsuInventory() {
       </table>
     </div>`;
   updatePsuSelectedBar();
+  applyMobileTableLabels(el.querySelector('table.mobile-record-table'));
   el.querySelectorAll('table').forEach(initResizable);
 }
 
@@ -4544,20 +5211,23 @@ async function confirmPsuImport() {
     return;
   }
   let existingMap = new Map();
-  try { existingMap = await fetchSerialStateMap(); } catch (e) {}
+  try { existingMap = await fetchSerialStateMap(payloads.map(p => p.serial)); } catch (e) {}
   canonicalizeSerials(payloads, existingMap);
   let ok = 0, failed = 0, firstErr = '';
   const savedSerials = new Set();
+  const changedRows = [];
   const CHUNK = 500;
   for (let i = 0; i < payloads.length; i += CHUNK) {
     const slice = payloads.slice(i, i + CHUNK);
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/inventory?on_conflict=serial`, {
         method: 'POST',
-        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=minimal' },
+        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=representation' },
         body: JSON.stringify(slice)
       });
       if (!res.ok) throw new Error(await res.text());
+      const returnedRows = await res.json();
+      if (Array.isArray(returnedRows)) changedRows.push(...returnedRows);
       ok += slice.length;
       slice.forEach(p => savedSerials.add(p.serial));
     } catch (e) { if (!firstErr) firstErr = e.message; failed += slice.length; }
@@ -4570,8 +5240,7 @@ async function confirmPsuImport() {
   toast(msg, failed ? 'error' : 'success');
   logAudit([{ serial: 'PSU IMPORT', field: 'psu_import', old_value: '', new_value: `${ok} saved, ${failed} failed${dupes ? `, ${dupes} duplicates skipped` : ''}` }]);
   cancelPsuImport();
-  await loadInventory();
-  renderPsuInventory();
+  await syncInventoryAfterMutation({ rows: changedRows });
 }
 
 // ── AVALON-PSU INVENTORY ─────────────────────────────────────
@@ -4681,7 +5350,6 @@ async function deleteSelectedApsu() {
     await deleteAssetsByIds([...apsuSelected]);
     toast(`${count} Avalon-PSU${count === 1 ? '' : 's'} deleted`, 'success');
     apsuSelected.clear();
-    await loadInventory();
     renderApsuInventory();
   } catch (e) {
     toast('Delete failed: ' + e.message, 'error');
@@ -4715,7 +5383,7 @@ function exportSelectedApsu() {
 }
 
 function renderApsuBreakdown() {
-  const el = document.getElementById('apsuBreakdown');
+  const el = document.getElementById('apsuSidebarBreakdown');
   if (!el) return;
   const all = apsuRecords();
   const defs = [
@@ -4805,9 +5473,9 @@ function renderApsuInventory() {
   }
   const arrow = col => apsuSortCol === col ? (apsuSortDir === 'asc' ? ' ↑' : ' ↓') : '';
   el.innerHTML = `
-    <div style="color:var(--muted);font-size:12px;margin-bottom:10px;">${rows.length} Avalon-PSU${rows.length === 1 ? '' : 's'} found${apsuGroupCol ? ` · grouped by ${apsuGroupCol === 'latest_status' ? 'Status' : apsuGroupCol[0].toUpperCase() + apsuGroupCol.slice(1)} — double-click the header again to ungroup` : ' · double-click a header to group'}</div>
-    <div style="overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);">
-      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <div style="color:var(--muted);font-size:12px;margin-bottom:10px;flex-shrink:0;">${rows.length} Avalon-PSU${rows.length === 1 ? '' : 's'} found${apsuGroupCol ? ` · grouped by ${apsuGroupCol === 'latest_status' ? 'Status' : apsuGroupCol[0].toUpperCase() + apsuGroupCol.slice(1)} — double-click the header again to ungroup` : ' · double-click a header to group'}</div>
+    <div class="psu-table-scroll">
+      <table class="mobile-record-table" style="width:100%;border-collapse:collapse;font-size:13px;">
         <thead><tr style="text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.07em;">
           <th style="padding:10px 14px;width:40px;"><input type="checkbox" class="cb" id="apsuSelectAll" ${allChecked ? 'checked' : ''} onchange="toggleApsuSelectAll(this)"></th>
           <th style="padding:10px 14px;cursor:pointer;user-select:none;" onclick="apsuSortBy('serial')" title="Click to sort">Serial${arrow('serial')}</th>
@@ -4822,6 +5490,7 @@ function renderApsuInventory() {
       </table>
     </div>`;
   updateApsuSelectedBar();
+  applyMobileTableLabels(el.querySelector('table.mobile-record-table'));
   el.querySelectorAll('table').forEach(initResizable);
 }
 
@@ -4951,20 +5620,23 @@ async function confirmApsuImport() {
     return;
   }
   let existingMap = new Map();
-  try { existingMap = await fetchSerialStateMap(); } catch (e) {}
+  try { existingMap = await fetchSerialStateMap(payloads.map(p => p.serial)); } catch (e) {}
   canonicalizeSerials(payloads, existingMap);
   let ok = 0, failed = 0, firstErr = '';
   const savedSerials = new Set();
+  const changedRows = [];
   const CHUNK = 500;
   for (let i = 0; i < payloads.length; i += CHUNK) {
     const slice = payloads.slice(i, i + CHUNK);
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/inventory?on_conflict=serial`, {
         method: 'POST',
-        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=minimal' },
+        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=representation' },
         body: JSON.stringify(slice)
       });
       if (!res.ok) throw new Error(await res.text());
+      const returnedRows = await res.json();
+      if (Array.isArray(returnedRows)) changedRows.push(...returnedRows);
       ok += slice.length;
       slice.forEach(p => savedSerials.add(p.serial));
     } catch (e) { if (!firstErr) firstErr = e.message; failed += slice.length; }
@@ -4977,8 +5649,7 @@ async function confirmApsuImport() {
   toast(msg, failed ? 'error' : 'success');
   logAudit([{ serial: 'AVALON-PSU IMPORT', field: 'apsu_import', old_value: '', new_value: `${ok} saved, ${failed} failed${dupes ? `, ${dupes} duplicates skipped` : ''}` }]);
   cancelApsuImport();
-  await loadInventory();
-  renderApsuInventory();
+  await syncInventoryAfterMutation({ rows: changedRows });
 }
 
 // ── MINER MONITORING ─────────────────────────────────────────
@@ -5027,6 +5698,59 @@ function monitorStatCards(items) {
     const tag = onclick ? 'button' : 'div';
     const extra = onclick ? ` onclick="${onclick}" style="cursor:pointer;text-align:left;width:100%;"` : '';
     return `<${tag} class="stat-card"${extra}><div class="stat-val" style="color:${col};">${v}</div><div class="stat-lab">${l}${onclick ? ' ›' : ''}</div></${tag}>`;
+  }).join('');
+}
+
+// Duration filters use the same online status as the site overview.
+const monitorDurationOptions = [
+  [10, '10 mins'], [20, '20 mins'], [40, '40 mins'], [45, '45 mins'],
+  [60, '1 hour'], [120, '2 hours'], [180, '3 hours']
+];
+const monitorDurationFilters = { madz: 10, mirfa: 10 };
+
+function monitorSiteWorkers(site) {
+  const workers = site === 'mirfa' ? mirfaPoolWorkers : poolWorkers;
+  return workers.filter(w => gridCoords(w.workerName, site));
+}
+
+function monitorMatchesDuration(w, site, minutes, now) {
+  if (!minutes) return true;
+  const online = site === 'mirfa' ? mirfaPoolOnline(w) : poolOnline(w);
+  const time = w.lastShareTime ? new Date(w.lastShareTime).getTime() : NaN;
+  return !online && Number.isFinite(time) && now - time > minutes * 60000;
+}
+
+function monitorFilteredWorkers(site, now = Date.now()) {
+  return monitorSiteWorkers(site).filter(w =>
+    monitorMatchesDuration(w, site, monitorDurationFilters[site], now));
+}
+
+function setMonitorDurationFilter(site, minutes) {
+  if (!Object.prototype.hasOwnProperty.call(monitorDurationFilters, site) ||
+      (minutes !== 0 && !monitorDurationOptions.some(([m]) => m === minutes))) return;
+  monitorDurationFilters[site] = minutes;
+  if (site === 'mirfa') {
+    mirfaMonitorView = 'offline';
+    renderMirfaMinerMonitor();
+  } else {
+    monitorView = 'offline';
+    renderMinerMonitor();
+  }
+}
+
+function monitorDurationCards(site, active = false) {
+  const workers = monitorSiteWorkers(site);
+  const now = Date.now();
+  return [[0, 'All Workers'], ...monitorDurationOptions].map(([minutes, label]) => {
+    const count = minutes === 0 ? workers.length :
+      workers.filter(w => monitorMatchesDuration(w, site, minutes, now)).length;
+    const color = minutes === 0 ? 'var(--muted)' : minutes >= 60 ? 'var(--red)' :
+      minutes >= 40 ? '#f97316' : 'var(--amber)';
+    const selected = active && monitorDurationFilters[site] === minutes;
+    const title = minutes === 0 ? label : 'Offline > ' + label;
+    return `<button type="button" class="stat-card clickable" aria-pressed="${selected}" onclick="setMonitorDurationFilter('${site}',${minutes})" style="cursor:pointer;text-align:left;${selected ? 'border:2px solid var(--blue);' : ''}">
+      <div class="stat-val" style="color:${color};">${count}</div><div class="stat-lab">${title} ›</div>
+    </button>`;
   }).join('');
 }
 
@@ -5101,12 +5825,9 @@ function renderMinerMonitor() {
   }
 
   if (monitorView === 'offline') {
-    const offs = poolWorkers.filter(w => !poolOnline(w) && gridCoords(w.workerName));
+    const offs = monitorFilteredWorkers('madz');
     offs.sort((a, b) => (workerToIP(a.workerName) || '').localeCompare(workerToIP(b.workerName) || '', undefined, { numeric: true }));
-    statsEl.innerHTML = monitorStatCards([
-      ['Offline > 10 min', offs.length, 'var(--red)'],
-      ['Containers affected', new Set(offs.map(w => w.workerName.split('x')[0])).size, 'var(--amber)']
-    ]);
+    statsEl.innerHTML = monitorDurationCards('madz', true);
     const withSort = offs.map(w => {
       const ip = workerToIP(w.workerName);
       const [c, t, p] = w.workerName.split('x');
@@ -5139,16 +5860,17 @@ function renderMinerMonitor() {
         <td style="text-align:right;font-family:var(--mono);">${formatHashrate(item.hashrate)}</td>
         <td>${w.reject15mPercent != null ? w.reject15mPercent + '%' : '—'}</td>
         <td>${lastShare}</td>
+        <td>${timeSinceLastShareHtml(w.lastShareTime)}</td>
       </tr>`;
     }
     gridEl.innerHTML = `
       <div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;">
         <button class="btn btn-secondary btn-sm" onclick="backMinerMonitor()">← Overview</button>
         <button class="btn btn-sm" onclick="exportOfflineIPs()">⬇ Export IPs</button>
-        <span style="color:var(--muted);font-size:13px;">${offs.length} miner${offs.length === 1 ? '' : 's'} offline.</span>
+        <span style="color:var(--muted);font-size:13px;">${offs.length} miner${offs.length === 1 ? '' : 's'} shown.</span>
       </div>
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);overflow:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <table class="monitor-worker-table" style="width:100%;border-collapse:collapse;font-size:13px;">
           <thead><tr style="text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.07em;">
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="monitorSortBy('ip')" title="Click to sort">IP Address${arrow('ip')}</th>
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="monitorSortBy('worker')" title="Click to sort">Worker${arrow('worker')}</th>
@@ -5156,8 +5878,9 @@ function renderMinerMonitor() {
             <th style="padding:10px 12px;text-align:right;cursor:pointer;user-select:none;" onclick="monitorSortBy('hashrate')" title="Click to sort">Hashrate 15m${arrow('hashrate')}</th>
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="monitorSortBy('reject')" title="Click to sort">Reject %${arrow('reject')}</th>
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="monitorSortBy('lastshare')" title="Click to sort">Last Share${arrow('lastshare')}</th>
+            <th style="padding:10px 12px;white-space:nowrap;">Time Since Last Share</th>
           </tr></thead>
-          <tbody>${rows || '<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted);">All miners are online — nothing offline.</td></tr>'}</tbody>
+          <tbody>${rows || '<tr><td colspan="7" style="padding:20px;text-align:center;color:var(--muted);">No miners match this filter.</td></tr>'}</tbody>
         </table>
       </div>`;
     return;
@@ -5167,6 +5890,21 @@ function renderMinerMonitor() {
   if (monitorLayout === 'heatmap') renderOverviewHeatmap(wmap, statsEl, gridEl);
   else if (monitorLayout === 'polish') renderOverviewPolish(wmap, statsEl, gridEl);
   else renderOverviewDonut(wmap, statsEl, gridEl);
+  statsEl.insertAdjacentHTML('beforeend', monitorDurationCards('madz'));
+}
+
+function timeSinceLastShareHtml(timestamp, now = Date.now()) {
+  const time = timestamp ? new Date(timestamp).getTime() : NaN;
+  if (!Number.isFinite(time)) return '<span class="share-age">Unknown</span>';
+  const minutes = Math.floor(Math.max(0, now - time) / 60000);
+  const days = Math.floor(minutes / 1440);
+  const hours = Math.floor((minutes % 1440) / 60);
+  const mins = minutes % 60;
+  const parts = [];
+  if (days) parts.push(`${days}d`);
+  if (hours) parts.push(`${hours}h`);
+  if (mins || !parts.length) parts.push(`${mins} min`);
+  return `<span class="share-age">${parts.join(' ')}</span>`;
 }
 
 function computeAllContainerStats(wmap) {
@@ -5324,12 +6062,11 @@ function backMinerMonitor() {
 }
 
 function showOfflineIPs() {
-  monitorView = 'offline';
-  renderMinerMonitor();
+  setMonitorDurationFilter('madz', 10);
 }
 
 function exportOfflineIPs() {
-  const offs = poolWorkers.filter(w => !poolOnline(w) && gridCoords(w.workerName));
+  const offs = monitorFilteredWorkers('madz');
   const rows = offs.map(w => ({
     'IP Address': workerToIP(w.workerName),
     'Worker': w.workerName,
@@ -5483,12 +6220,9 @@ function renderMirfaMinerMonitor() {
   }
 
   if (mirfaMonitorView === 'offline') {
-    const offs = mirfaPoolWorkers.filter(w => !mirfaPoolOnline(w) && gridCoords(w.workerName, 'mirfa'));
+    const offs = monitorFilteredWorkers('mirfa');
     offs.sort((a, b) => (mirfaWorkerToIP(a.workerName) || '').localeCompare(mirfaWorkerToIP(b.workerName) || '', undefined, { numeric: true }));
-    statsEl.innerHTML = monitorStatCards([
-      ['Offline > 10 min', offs.length, 'var(--red)'],
-      ['Containers affected', new Set(offs.map(w => w.workerName.split('x')[0])).size, 'var(--amber)']
-    ]);
+    statsEl.innerHTML = monitorDurationCards('mirfa', true);
     const withSort = offs.map(w => {
       const ip = mirfaWorkerToIP(w.workerName);
       const [c, t, p] = w.workerName.split('x');
@@ -5521,16 +6255,17 @@ function renderMirfaMinerMonitor() {
         <td style="text-align:right;font-family:var(--mono);">${formatHashrate(item.hashrate)}</td>
         <td>${w.reject15mPercent != null ? w.reject15mPercent + '%' : '—'}</td>
         <td>${lastShare}</td>
+        <td>${timeSinceLastShareHtml(w.lastShareTime)}</td>
       </tr>`;
     }
     gridEl.innerHTML = `
       <div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;">
         <button class="btn btn-secondary btn-sm" onclick="backMirfaMinerMonitor()">← Overview</button>
         <button class="btn btn-sm" onclick="exportMirfaOfflineIPs()">⬇ Export IPs</button>
-        <span style="color:var(--muted);font-size:13px;">${offs.length} miner${offs.length === 1 ? '' : 's'} offline.</span>
+        <span style="color:var(--muted);font-size:13px;">${offs.length} miner${offs.length === 1 ? '' : 's'} shown.</span>
       </div>
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);overflow:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <table class="monitor-worker-table" style="width:100%;border-collapse:collapse;font-size:13px;">
           <thead><tr style="text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.07em;">
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="mirfaMonitorSortBy('ip')" title="Click to sort">IP Address${arrow('ip')}</th>
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="mirfaMonitorSortBy('worker')" title="Click to sort">Worker${arrow('worker')}</th>
@@ -5538,8 +6273,9 @@ function renderMirfaMinerMonitor() {
             <th style="padding:10px 12px;text-align:right;cursor:pointer;user-select:none;" onclick="mirfaMonitorSortBy('hashrate')" title="Click to sort">Hashrate 15m${arrow('hashrate')}</th>
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="mirfaMonitorSortBy('reject')" title="Click to sort">Reject %${arrow('reject')}</th>
             <th style="padding:10px 12px;cursor:pointer;user-select:none;" onclick="mirfaMonitorSortBy('lastshare')" title="Click to sort">Last Share${arrow('lastshare')}</th>
+            <th style="padding:10px 12px;white-space:nowrap;">Time Since Last Share</th>
           </tr></thead>
-          <tbody>${rows || '<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted);">All miners are online — nothing offline.</td></tr>'}</tbody>
+          <tbody>${rows || '<tr><td colspan="7" style="padding:20px;text-align:center;color:var(--muted);">No miners match this filter.</td></tr>'}</tbody>
         </table>
       </div>`;
     return;
@@ -5547,6 +6283,7 @@ function renderMirfaMinerMonitor() {
 
   // Overview — card view only, no layout switch for Mirfa.
   renderMirfaOverviewPolish(wmap, statsEl, gridEl);
+  statsEl.insertAdjacentHTML('beforeend', monitorDurationCards('mirfa'));
 }
 
 function mirfaMonitorSortBy(col) {
@@ -5566,12 +6303,11 @@ function backMirfaMinerMonitor() {
 }
 
 function showMirfaOfflineIPs() {
-  mirfaMonitorView = 'offline';
-  renderMirfaMinerMonitor();
+  setMonitorDurationFilter('mirfa', 10);
 }
 
 function exportMirfaOfflineIPs() {
-  const offs = mirfaPoolWorkers.filter(w => !mirfaPoolOnline(w) && gridCoords(w.workerName, 'mirfa'));
+  const offs = monitorFilteredWorkers('mirfa');
   const rows = offs.map(w => ({
     'IP Address': mirfaWorkerToIP(w.workerName),
     'Worker': w.workerName,
@@ -5667,7 +6403,7 @@ function showMirfaImportPreview(filename, rows) {
     <div class="stat-card ${invalid > 0 ? 'red' : 'green'}" style="flex:1;"><div class="stat-val">${invalid}</div><div class="stat-lab">Invalid rows</div></div>`;
   const cols = ['serial','model','location','status'];
   document.getElementById('mirfaPreviewHeaders').innerHTML = cols.map(c => `<th style="padding:8px 12px;font-size:11px;text-transform:uppercase;color:var(--muted);">${c}</th>`).join('');
-  document.getElementById('mirfaPreviewBody').innerHTML = rows.slice(0, 10).map(r =>
+  document.getElementById('mirfaPreviewBody').innerHTML = rows.map(r =>
     `<tr>
       <td style="padding:8px 12px;border-top:1px solid var(--border);font-size:12px;font-family:var(--mono);">${escapeHtml(r.serial)}</td>
       <td style="padding:8px 12px;border-top:1px solid var(--border);font-size:12px;">${escapeHtml(r.model)}</td>
@@ -5721,20 +6457,23 @@ async function confirmMirfaImport() {
     return;
   }
   let existingMap = new Map();
-  try { existingMap = await fetchSerialStateMap(); } catch (e) {}
+  try { existingMap = await fetchSerialStateMap(payloads.map(p => p.serial)); } catch (e) {}
   canonicalizeSerials(payloads, existingMap);
   let ok = 0, failed = 0, firstErr = '';
   const savedSerials = new Set();
+  const changedRows = [];
   const CHUNK = 500;
   for (let i = 0; i < payloads.length; i += CHUNK) {
     const slice = payloads.slice(i, i + CHUNK);
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/inventory?on_conflict=serial`, {
         method: 'POST',
-        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=minimal' },
+        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=representation' },
         body: JSON.stringify(slice)
       });
       if (!res.ok) throw new Error(await res.text());
+      const returnedRows = await res.json();
+      if (Array.isArray(returnedRows)) changedRows.push(...returnedRows);
       ok += slice.length;
       slice.forEach(p => savedSerials.add(p.serial));
     } catch (e) { if (!firstErr) firstErr = e.message; failed += slice.length; }
@@ -5747,21 +6486,23 @@ async function confirmMirfaImport() {
   toast(msg, failed ? 'error' : 'success');
   logAudit([{ serial: 'MIRFA IMPORT', field: 'mirfa_import', old_value: '', new_value: `${ok} saved, ${failed} failed${dupes ? `, ${dupes} duplicates skipped` : ''}` }]);
   cancelMirfaImport();
-  await loadInventory();
-  applyFilters();
+  await syncInventoryAfterMutation({ rows: changedRows });
 }
 
 function applyFilters() {
   const raw = document.getElementById('searchInput').value;
   const q = raw.toLowerCase();
   const serialTokens = raw.split(/[\s,;\t\r\n]+/).map(t => t.trim().toLowerCase()).filter(Boolean);
-  const multiSerial = serialTokens.length > 1 && serialTokens.every(t => /^[a-z0-9\-_]{12,}$/.test(t));
+  const isSerialSearchToken = t => /^[a-z0-9\-_]{12,}$/.test(t);
+  const isIpSearchToken = t => /^\d{1,3}(?:\.\d{1,3}){2,3}$/.test(t);
+  const multiValueSearch = serialTokens.length > 1 && serialTokens.every(t => isSerialSearchToken(t) || isIpSearchToken(t));
   const status = document.getElementById('filterStatus').value.toLowerCase();
   const model = document.getElementById('filterModel').value;
   const container = document.getElementById('filterContainer').value;
   const tank = document.getElementById('filterTank').value;
   const position = document.getElementById('filterPosition').value;
   const uploaded = document.getElementById('filterUploaded').value;
+  updateInventoryToolbarState();
 
   const base = invMirfaMode ? allData.filter(isMirfa) : allData;
   filtered = base.filter(r => {
@@ -5769,8 +6510,16 @@ function applyFilters() {
     const at = (r.asset_type || '').toLowerCase();
     if (!invMirfaMode && (at === 'psu' || at === 'avalon psu' || at === 'mirfa miner')) return false;
     if (q) {
-      if (multiSerial) {
-        if (!serialTokens.some(tok => (r.serial || '').toLowerCase().includes(tok))) return false;
+      if (multiValueSearch) {
+        const location = String(r.location || '').trim().toLowerCase();
+        const locationParts = location.split('.');
+        const normalizedLocation = locationParts.length === 4 && locationParts[0] === '10' ? locationParts.slice(1).join('.') : location;
+        if (!serialTokens.some(tok => {
+          if (isSerialSearchToken(tok)) return (r.serial || '').toLowerCase().includes(tok);
+          const tokenParts = tok.split('.');
+          const normalizedToken = tokenParts.length === 4 && tokenParts[0] === '10' ? tokenParts.slice(1).join('.') : tok;
+          return location === tok || location === normalizedToken || normalizedLocation === tok || normalizedLocation === normalizedToken;
+        })) return false;
       } else if (![r.serial, r.model, r.location, r.latest_status, r.updated_by]
         .filter(Boolean).some(v => v.toLowerCase().includes(q))) return false;
     }
@@ -5814,6 +6563,84 @@ function clearFilters() {
   document.getElementById('filterPosition').value = '';
   document.getElementById('filterUploaded').value = '';
   applyFilters();
+}
+
+function updateInventoryToolbarState() {
+  const filterIds = ['filterStatus', 'filterModel', 'filterContainer', 'filterTank', 'filterPosition', 'filterUploaded'];
+  const activeCount = filterIds.reduce((count, id) => count + (document.getElementById(id)?.value ? 1 : 0), 0);
+  const hasSearch = !!document.getElementById('searchInput')?.value.trim();
+  const clearBtn = document.getElementById('clearFiltersBtn');
+  const count = document.getElementById('inventoryFilterCount');
+  if (clearBtn) clearBtn.style.display = activeCount || hasSearch ? '' : 'none';
+  if (count) count.textContent = activeCount ? `(${activeCount})` : '';
+}
+
+function setInventoryColumnVisibility(index, visible) {
+  if (!inventoryColumnIndexes.includes(index)) return;
+  if (visible) hiddenInventoryColumns.delete(index);
+  else hiddenInventoryColumns.add(index);
+  try { localStorage.setItem('inventoryHiddenColumns', JSON.stringify([...hiddenInventoryColumns])); } catch (e) {}
+  applyInventoryColumnVisibility();
+}
+
+function resetInventoryColumns() {
+  hiddenInventoryColumns.clear();
+  try { localStorage.removeItem('inventoryHiddenColumns'); } catch (e) {}
+  applyInventoryColumnVisibility();
+}
+
+function applyMobileTableLabels(table) {
+  if (!table || !table.classList.contains('mobile-record-table') || window.innerWidth > 760) return;
+  const labels = Array.from(table.querySelectorAll('thead th'), th => th.textContent.replace(/[↑↓]/g, '').trim());
+  table.querySelectorAll('tbody tr').forEach(row => {
+    if (row.classList.contains('group-row')) return;
+    if (row.cells.length === 1 && row.cells[0].colSpan > 1) {
+      row.classList.add('mobile-table-message-row');
+      return;
+    }
+    Array.from(row.cells).forEach((cell, index) => {
+      if (labels[index]) cell.dataset.label = labels[index];
+      else delete cell.dataset.label;
+    });
+  });
+}
+
+let mobileTableLabelMode = window.innerWidth <= 760;
+window.addEventListener('resize', () => {
+  const nowMobile = window.innerWidth <= 760;
+  if (nowMobile && !mobileTableLabelMode) {
+    document.querySelectorAll('#view-inventory table.mobile-record-table, #psuContent table.mobile-record-table, #apsuContent table.mobile-record-table').forEach(applyMobileTableLabels);
+  }
+  mobileTableLabelMode = nowMobile;
+});
+
+function applyInventoryColumnVisibility() {
+  const table = document.querySelector('#view-inventory table.excel-table');
+  if (!table) return;
+  applyMobileTableLabels(table);
+  const visibleCount = 12 - hiddenInventoryColumns.size;
+  Array.from(table.rows).forEach(row => {
+    if (row.cells.length === 1 && row.cells[0].colSpan > 1) {
+      const cell = row.cells[0];
+      if (!cell.dataset.originalColspan) cell.dataset.originalColspan = String(cell.colSpan);
+      const original = Number(cell.dataset.originalColspan) || 12;
+      cell.colSpan = original === 12 ? visibleCount : original;
+      return;
+    }
+    inventoryColumnIndexes.forEach(index => {
+      const cell = row.cells[index];
+      if (cell) cell.style.display = hiddenInventoryColumns.has(index) ? 'none' : '';
+    });
+  });
+  const colgroup = table.querySelector('colgroup');
+  if (colgroup) inventoryColumnIndexes.forEach(index => {
+    const col = colgroup.children[index];
+    if (col) col.style.display = hiddenInventoryColumns.has(index) ? 'none' : '';
+  });
+  document.querySelectorAll('[data-inventory-column]').forEach(input => {
+    input.checked = !hiddenInventoryColumns.has(Number(input.dataset.inventoryColumn));
+  });
+  scheduleFitTable(table);
 }
 
 // ── SORT ─────────────────────────────────────────────────────
@@ -6006,11 +6833,13 @@ function renderTable() {
 
   if (panelGroupCols.length) {
     renderPanelGroupedTable(tbody);
+    applyInventoryColumnVisibility();
     return;
   }
 
   if (filtered.length === 0) {
     tbody.innerHTML = `<tr><td colspan="12"><div class="empty-state"><div class="empty-icon">🔍</div><p>No miners match your filters</p></div></td></tr>`;
+    applyInventoryColumnVisibility();
     renderPagination();
     return;
   }
@@ -6071,6 +6900,7 @@ function renderTable() {
       }
     });
     tbody.innerHTML = html;
+    applyInventoryColumnVisibility();
     document.getElementById('pageInfo').textContent = `${filtered.length} miners · ${groups.length} groups`;
     document.getElementById('pageBtns').innerHTML = '';
     updateSelectedBar();
@@ -6082,6 +6912,7 @@ function renderTable() {
 
   tbody.innerHTML = page.map(rowHtml).join('');
 
+  applyInventoryColumnVisibility();
   renderPagination();
   updateSelectedBar();
   initResizable(document.querySelector('#view-inventory table.excel-table'));
@@ -6107,7 +6938,8 @@ function escapeHtml(s) {
 
 // ── EXCEL-STYLE COLUMN RESIZE ─────────────────────────────────
 function initResizable(table) {
-  if (!table || table.dataset.resizable) return;
+  if (!table) return;
+  if (table.dataset.resizable) { scheduleFitTable(table); return; }
   table.dataset.resizable = '1';
   const ths = table.querySelectorAll('th');
   if (!ths.length) return;
@@ -6121,17 +6953,6 @@ function initResizable(table) {
       table.colgroup = cg;
     }
     table.colgroup.children[i].style.width = Math.max(30, w) + 'px';
-  };
-
-  const measure = el => {
-    const cs = getComputedStyle(el);
-    const d = document.createElement('div');
-    d.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};padding-left:${cs.paddingLeft};padding-right:${cs.paddingRight};`;
-    d.textContent = el.textContent;
-    document.body.appendChild(d);
-    const w = d.scrollWidth;
-    document.body.removeChild(d);
-    return w;
   };
 
   ths.forEach((th, i) => {
@@ -6161,6 +6982,26 @@ function initResizable(table) {
   document.addEventListener('mouseup', () => {
     if (state.i >= 0) { state.i = -1; document.body.classList.remove('resizing'); }
   });
+  scheduleFitTable(table);
+}
+
+function scheduleFitTable(table) {
+  if (!table) return;
+  clearTimeout(table._fitVisibleColumnsTimer);
+  if (table._fitVisibleColumnsIdle && window.cancelIdleCallback) {
+    cancelIdleCallback(table._fitVisibleColumnsIdle);
+    table._fitVisibleColumnsIdle = 0;
+  }
+  const run = () => {
+    table._fitVisibleColumnsTimer = 0;
+    table._fitVisibleColumnsIdle = 0;
+    if (table.isConnected) fitTable(table);
+  };
+  if (window.requestIdleCallback) {
+    table._fitVisibleColumnsIdle = requestIdleCallback(run, { timeout: 1200 });
+  } else {
+    table._fitVisibleColumnsTimer = setTimeout(run, 220);
+  }
 }
 
 function fitTable(table) {
@@ -6173,24 +7014,38 @@ function fitTable(table) {
     table.insertBefore(cg, table.firstChild);
     table.colgroup = cg;
   }
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const styleCache = new Map();
   const measure = el => {
-    const cs = getComputedStyle(el);
-    const d = document.createElement('div');
-    d.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};padding-left:${cs.paddingLeft};padding-right:${cs.paddingRight};`;
-    d.textContent = el.textContent;
-    document.body.appendChild(d);
-    const w = d.scrollWidth;
-    document.body.removeChild(d);
-    return w;
+    const key = `${el.tagName}|${el.className}|${el.getAttribute('style') || ''}`;
+    let style = styleCache.get(key);
+    if (!style) {
+      const cs = getComputedStyle(el);
+      style = { font: cs.font, padding: (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) };
+      styleCache.set(key, style);
+    }
+    ctx.font = style.font;
+    const childAllowance = el.children.length ? 18 : 0;
+    return ctx.measureText(el.textContent || '').width + style.padding + childAllowance;
   };
   const rows = table.querySelectorAll('tbody tr');
   for (let i = 0; i < ths.length; i++) {
+    const col = table.colgroup.children[i];
+    if (!col) continue;
+    if (ths[i].style.display === 'none') {
+      col.style.display = 'none';
+      continue;
+    }
+    col.style.display = '';
     let max = measure(ths[i]);
     rows.forEach(tr => {
       const c = tr.children[i];
-      if (c) max = Math.max(max, measure(c));
+      if (!c || c.colSpan > 1 || c.style.display === 'none') return;
+      max = Math.max(max, measure(c));
     });
-    table.colgroup.children[i].style.width = (max + 6) + 'px';
+    col.style.width = (max + 6) + 'px';
   }
 }
 
@@ -6214,6 +7069,14 @@ function goPage(p) {
   const pages = Math.ceil(filtered.length / pageSize);
   if (p < 1 || p > pages) return;
   currentPage = p;
+  renderTable();
+}
+
+function changePageSize(value) {
+  const nextSize = Number(value);
+  if (!Number.isInteger(nextSize) || nextSize < 1) return;
+  pageSize = nextSize;
+  currentPage = 1;
   renderTable();
 }
 
@@ -6399,8 +7262,10 @@ async function saveBulkEdit() {
       body.position = loc.position;
     }
     const CHUNK = 300;
+    const changedRows = [];
     for (let i = 0; i < ids.length; i += CHUNK) {
-      await apiFetch(`inventory?id=in.(${ids.slice(i, i + CHUNK).join(',')})`, { method: 'PATCH', body: JSON.stringify(body) });
+      const changed = await apiFetch(`inventory?id=in.(${ids.slice(i, i + CHUNK).join(',')})`, { method: 'PATCH', body: JSON.stringify(body) });
+      if (Array.isArray(changed)) changedRows.push(...changed);
     }
     const rows = allData.filter(r => (bulkEditSet || selected).has(r.id));
     logAudit(rows.map(r => ({
@@ -6412,7 +7277,7 @@ async function saveBulkEdit() {
     toast(`Updated ${rows.length} ${bulkEditNoun}${rows.length === 1 ? '' : 's'}`, 'success');
     document.getElementById('bulkEditModal').classList.add('hidden');
     (bulkEditSet || selected).clear();
-    loadInventory();
+    await syncInventoryAfterMutation({ rows: changedRows, patches: [{ ids, patch: body }] });
   } catch (e) {
     toast('Bulk edit failed: ' + (e.message || e), 'error');
     btn.disabled = false;
@@ -6550,12 +7415,14 @@ async function saveRecord() {
       toast(`Serial ${serial} already exists on a ${who} record${owner.model ? ' (' + owner.model + ')' : ''}. Edit that record instead or use another serial.`, 'error');
       return;
     }
+    let changedRows = [];
     if (editingId) {
       const old = allData.find(x => x.id === editingId) || {};
-      await apiFetch(`inventory?id=eq.${editingId}`, {
+      const changed = await apiFetch(`inventory?id=eq.${editingId}`, {
         method: 'PATCH',
         body: JSON.stringify(base)
       });
+      changedRows = Array.isArray(changed) ? changed : [{ ...old, ...base }];
       const entries = [];
       const fields = ['serial','model','location','latest_status','container','tank','position'];
       for (const f of fields) {
@@ -6567,17 +7434,18 @@ async function saveRecord() {
       logAudit(entries);
       toast('Miner updated', 'success');
     } else {
-      await apiFetch('inventory', {
+      const inserted = await apiFetch('inventory', {
         method: 'POST',
         body: JSON.stringify({ asset_type: invMirfaMode ? 'Mirfa Miner' : 'Asic Miner', model: '', hashrate: 0, ...base })
       });
+      changedRows = Array.isArray(inserted) ? inserted : [];
+      if (!changedRows.length) changedRows = await apiFetch(`inventory?serial=eq.${encodeURIComponent(serial)}&select=*`);
       logAudit([{ serial, field: 'add', old_value: '', new_value: location || '' }]);
       toast('Miner added', 'success');
     }
-    const wasPsuEdit = editPsuMode;
     closeModal();
     editPsuMode = false;
-    loadInventory().then(renderActivePsuViews);
+    await syncInventoryAfterMutation({ rows: changedRows });
   } catch(e) {
     const m = String(e.message || e);
     if (m.includes('23505') || /duplicate key/i.test(m)) {
@@ -6806,22 +7674,25 @@ async function confirmBulkAdd() {
   }
 
   let existingMap = new Map();
-  try { existingMap = await fetchSerialStateMap(); } catch (e) {}
+  try { existingMap = await fetchSerialStateMap(payloads.map(p => p.serial)); } catch (e) {}
   canonicalizeSerials(payloads, existingMap);
 
   const CHUNK = 500;
   let ok = 0, errors = 0, firstErr = '';
   const savedSerials = new Set();
+  const changedRows = [];
   for (let i = 0; i < payloads.length; i += CHUNK) {
     const slice = payloads.slice(i, i + CHUNK);
     setBulkProgress(Math.min(i + slice.length, payloads.length), payloads.length, `Saving ${Math.min(i + slice.length, payloads.length)} / ${payloads.length}`);
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/inventory?on_conflict=serial`, {
         method: 'POST',
-        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=minimal' },
+        headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=representation' },
         body: JSON.stringify(slice)
       });
       if (!res.ok) throw new Error(await res.text());
+      const returnedRows = await res.json();
+      if (Array.isArray(returnedRows)) changedRows.push(...returnedRows);
       ok += slice.length;
       slice.forEach(p => savedSerials.add(p.serial));
     } catch (e) { if (!firstErr) firstErr = e.message; errors += slice.length; }
@@ -6841,7 +7712,7 @@ async function confirmBulkAdd() {
   btn.textContent = 'Add All';
   btn.disabled = false;
   closeBulkModal();
-  loadInventory().then(() => { renderActivePsuViews(); if (invMirfaMode) applyFilters(); });
+  await syncInventoryAfterMutation({ rows: changedRows });
 }
 
 // ── SWAP ──────────────────────────────────────────────────────
@@ -7165,11 +8036,12 @@ async function confirmSwapSingle() {
   btn.disabled = true;
   btn.textContent = 'Swapping...';
   const L = swapLabels();
+  const changedRows = [];
   try {
     const now = new Date().toISOString();
     const by = currentUser ? currentUser.full_name : '';
     const ipLoc = parseLocationParts(ip);
-    await apiFetch(`inventory?id=eq.${faulty.id}`, {
+    const faultyChanged = await apiFetch(`inventory?id=eq.${faulty.id}`, {
       method: 'PATCH',
       body: JSON.stringify({
         location: 'Warehouse 1',
@@ -7182,7 +8054,8 @@ async function confirmSwapSingle() {
         updated_by: by
       })
     });
-    await apiFetch(`inventory?id=eq.${spare.id}`, {
+    if (Array.isArray(faultyChanged)) changedRows.push(...faultyChanged);
+    const spareChanged = await apiFetch(`inventory?id=eq.${spare.id}`, {
       method: 'PATCH',
       body: JSON.stringify({
         location: ip,
@@ -7195,14 +8068,16 @@ async function confirmSwapSingle() {
         updated_by: by
       })
     });
+    if (Array.isArray(spareChanged)) changedRows.push(...spareChanged);
     toast(`Swapped ${spare.serial} → ${ip}`, 'success');
     logAudit([
       { serial: faulty.serial, field: 'swap', old_value: `${ip}·${faulty.latest_status || ''}`, new_value: L.warehouse },
       { serial: spare.serial, field: 'swap', old_value: `${spare.location}·${spare.latest_status || ''}`, new_value: `${ip}·${L.deploy}` }
     ]);
     closeSwapModal();
-    loadInventory().then(renderActivePsuViews);
+    await syncInventoryAfterMutation({ rows: changedRows });
   } catch (e) {
+    if (changedRows.length) await syncInventoryAfterMutation({ rows: changedRows });
     toast('Swap failed: ' + e.message, 'error');
     btn.disabled = false;
     btn.textContent = 'Confirm Swap';
@@ -7219,6 +8094,7 @@ async function confirmSwapBulk() {
   const now = new Date().toISOString();
   const by = currentUser ? currentUser.full_name : '';
   const auditEntries = [];
+  const changedRows = [];
   for (const s of bulkSwaps) {
     if (s.outcome) continue; // already processed
     if (!s.ok) { s.outcome = 'skipped'; continue; } // blocked rows are never touched — just recorded as skipped with their original reason
@@ -7232,14 +8108,16 @@ async function confirmSwapBulk() {
     const faulty = expected.record;
     try {
       const ipLoc = parseLocationParts(s.ip);
-      await apiFetch(`inventory?id=eq.${faulty.id}`, {
+      const faultyChanged = await apiFetch(`inventory?id=eq.${faulty.id}`, {
         method: 'PATCH',
         body: JSON.stringify({ location: 'Warehouse 1', latest_status: L.faulty, container: 'Unknown', tank: 'Unknown', position: 'Unknown', uploaded: false, last_updated: now, updated_by: by })
       });
-      await apiFetch(`inventory?id=eq.${spare.id}`, {
+      if (Array.isArray(faultyChanged)) changedRows.push(...faultyChanged);
+      const spareChanged = await apiFetch(`inventory?id=eq.${spare.id}`, {
         method: 'PATCH',
         body: JSON.stringify({ location: s.ip, latest_status: L.deploy, container: ipLoc.container, tank: ipLoc.tank, position: ipLoc.position, uploaded: false, last_updated: now, updated_by: by })
       });
+      if (Array.isArray(spareChanged)) changedRows.push(...spareChanged);
       auditEntries.push(
         { serial: faulty.serial, field: 'swap', old_value: `${s.ip}·${faulty.latest_status || ''}`, new_value: L.warehouse },
         { serial: spare.serial, field: 'swap', old_value: `${spare.location}·${spare.latest_status || ''}`, new_value: `${s.ip}·${L.deploy}` }
@@ -7260,8 +8138,7 @@ async function confirmSwapBulk() {
     // Something was skipped — keep the modal open so the per-row reasons stay visible.
     renderBulkSwapPreview();
   }
-  await loadInventory();
-  renderActivePsuViews();
+  if (changedRows.length) await syncInventoryAfterMutation({ rows: changedRows });
 }
 
 // ── DELETE ───────────────────────────────────────────────────
@@ -7290,8 +8167,9 @@ async function confirmDelete() {
     logAudit([{ serial: r.serial, field: 'delete', old_value: r.serial, new_value: '' }]);
     toast('Miner deleted', 'success');
     document.getElementById('deleteModal').classList.add('hidden');
+    const deletedId = deleteId;
     deleteId = null;
-    loadInventory();
+    await syncInventoryAfterMutation({ deleteIds: [deletedId] });
   } catch(e) {
     msg.innerHTML = `<div class="msg msg-err">${escapeHtml(e.message || 'Delete failed — check your password')}</div>`;
   }
@@ -7305,7 +8183,6 @@ async function deleteSelected() {
     await deleteAssetsByIds([...selected]);
     toast(`${selected.size} miners deleted`, 'success');
     selected.clear();
-    loadInventory();
   } catch(e) {}
 }
 
@@ -7403,8 +8280,8 @@ function showImportPreview(filename, rows) {
 
   const cols = Object.keys(rows[0] || {});
   document.getElementById('previewHeaders').innerHTML = cols.map(c => `<th style="padding:8px 12px;font-size:11px;text-transform:uppercase;color:var(--muted);">${c}</th>`).join('');
-  document.getElementById('previewBody').innerHTML = rows.slice(0, 10).map(r =>
-    `<tr>${cols.map(c => `<td style="padding:8px 12px;border-top:1px solid var(--border);font-size:12px;">${r[c] || ''}</td>`).join('')}</tr>`
+  document.getElementById('previewBody').innerHTML = rows.map(r =>
+    `<tr>${cols.map(c => `<td style="padding:8px 12px;border-top:1px solid var(--border);font-size:12px;">${escapeHtml(String(r[c] || ''))}</td>`).join('')}</tr>`
   ).join('');
 }
 
@@ -7446,10 +8323,11 @@ async function confirmImport() {
   let inserted = 0, updated = 0;
   let existingMap = new Map();
   const savedSerials = new Set();
+  const changedRows = [];
   try {
     showImportProgress(0, payloads.length, 'Checking existing serials...');
 
-    existingMap = await fetchSerialStateMap();
+    existingMap = await fetchSerialStateMap(payloads.map(p => p.serial));
     canonicalizeSerials(payloads, existingMap);
     for (const p of payloads) {
       if (existingMap.has(p.serial.toLowerCase())) updated++; else inserted++;
@@ -7462,20 +8340,21 @@ async function confirmImport() {
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/inventory?on_conflict=serial`, {
           method: 'POST',
-          headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=minimal' },
+          headers: { ...HEADERS, 'Prefer': 'resolution=merge-duplicates, return=representation' },
           body: JSON.stringify(slice)
         });
         if (!res.ok) throw new Error(await res.text());
+        const returnedRows = await res.json();
+        if (Array.isArray(returnedRows)) changedRows.push(...returnedRows);
         slice.forEach(p => savedSerials.add(p.serial));
       } catch (e) {
         for (const p of slice) {
           try {
-            const existing = await apiFetch(`inventory?serial=eq.${encodeURIComponent(p.serial)}&select=id`);
-            if (existing && existing.length > 0) {
-              await apiFetch(`inventory?serial=eq.${encodeURIComponent(p.serial)}`, { method: 'PATCH', body: JSON.stringify(p) });
-            } else {
-              await apiFetch('inventory', { method: 'POST', body: JSON.stringify(p) });
-            }
+            const existing = await apiFetch(`inventory?serial=eq.${encodeURIComponent(p.serial)}&select=*`);
+            const changed = existing && existing.length > 0
+              ? await apiFetch(`inventory?id=eq.${existing[0].id}`, { method: 'PATCH', body: JSON.stringify(p) })
+              : await apiFetch('inventory', { method: 'POST', body: JSON.stringify(p) });
+            if (Array.isArray(changed)) changedRows.push(...changed);
             savedSerials.add(p.serial);
           } catch (err2) { errors++; }
         }
@@ -7492,20 +8371,24 @@ async function confirmImport() {
   btn.textContent = 'Import All';
   btn.disabled = false;
   cancelImport();
-  loadInventory();
+  await syncInventoryAfterMutation({ rows: changedRows });
   switchView('inventory');
 }
 
-async function fetchSerialStateMap() {
+async function fetchSerialStateMap(serials = []) {
   const map = new Map();
-  const SIZE = 1000;
-  let offset = 0;
-  for (;;) {
-    const rows = await apiFetch(`inventory?select=serial,location,latest_status&limit=${SIZE}&offset=${offset}`);
-    if (!rows || !rows.length) break;
-    rows.forEach(r => map.set(String(r.serial).toLowerCase(), { serial: r.serial, location: r.location || '', latest_status: r.latest_status || '' }));
-    offset += SIZE;
-    if (rows.length < SIZE) break;
+  const uniqueSerials = [...new Set(serials.map(serial => String(serial || '').trim()).filter(Boolean))];
+  const CHUNK = 100;
+  for (let i = 0; i < uniqueSerials.length; i += CHUNK) {
+    const values = uniqueSerials.slice(i, i + CHUNK)
+      .map(serial => `"${serial.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`)
+      .join(',');
+    const params = new URLSearchParams({
+      select: 'serial,location,latest_status',
+      serial: `in.(${values})`
+    });
+    const rows = await apiFetch(`inventory?${params.toString()}`);
+    (rows || []).forEach(r => map.set(String(r.serial).toLowerCase(), { serial: r.serial, location: r.location || '', latest_status: r.latest_status || '' }));
   }
   return map;
 }
@@ -7555,7 +8438,6 @@ function openInvImport() {
   if (!currentUser || currentUser.role !== 'admin') { toast('Admin only', 'error'); return; }
   cancelImport();
   document.getElementById('invImport').classList.remove('hidden');
-  setTimeout(() => document.getElementById('invImport').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
 }
 
 // ── AUDIT LOG ────────────────────────────────────────────────
@@ -8070,11 +8952,74 @@ const SITE_VIEW_MAP = {
   monitor: 'mirfamonitor', mirfamonitor: 'monitor'
 };
 
+const DASHBOARD_REPORT_VIEW_IDS = ['miner', 'mirfabd', 'hosting', 'mirfahosting'];
+
+function restoreDashboardReportViews() {
+  const content = document.querySelector('.content');
+  const modal = document.getElementById('dashboardReportModal');
+  DASHBOARD_REPORT_VIEW_IDS.forEach(id => {
+    const view = document.getElementById(`view-${id}`);
+    if (!view) return;
+    view.classList.add('hidden');
+    content.appendChild(view);
+  });
+  if (modal) modal.classList.add('hidden');
+}
+
+function closeDashboardReport() {
+  document.getElementById('dashboardReportModal')?.classList.add('hidden');
+  DASHBOARD_REPORT_VIEW_IDS.forEach(id => document.getElementById(`view-${id}`)?.classList.add('hidden'));
+}
+
+function openDashboardReport(type) {
+  restoreDashboardReportViews();
+  const modal = document.getElementById('dashboardReportModal');
+  const mount = document.getElementById('dashboardReportMount');
+  const siteSelect = document.getElementById('dashboardReportSite');
+  const title = document.getElementById('dashboardReportTitle');
+  if (!modal || !mount || !siteSelect || !title) return;
+  modal.dataset.reportType = type;
+  title.textContent = type === 'breakdown' ? 'Miner Breakdown' : 'Antsentry Report';
+  siteSelect.value = document.getElementById('dashboardSiteFilter')?.value || 'both';
+  modal.classList.remove('hidden');
+  updateDashboardReportSite();
+}
+
+function updateDashboardReportSite() {
+  const modal = document.getElementById('dashboardReportModal');
+  const mount = document.getElementById('dashboardReportMount');
+  const site = document.getElementById('dashboardReportSite')?.value || 'both';
+  if (!modal || !mount) return;
+  const type = modal.dataset.reportType || 'breakdown';
+  const chosenIds = type === 'breakdown'
+    ? (site === 'both' ? ['miner', 'mirfabd'] : [site === 'madz' ? 'miner' : 'mirfabd'])
+    : (site === 'both' ? ['hosting', 'mirfahosting'] : [site === 'madz' ? 'hosting' : 'mirfahosting']);
+  const content = document.querySelector('.content');
+  DASHBOARD_REPORT_VIEW_IDS.forEach(id => {
+    const view = document.getElementById(`view-${id}`);
+    if (!view) return;
+    if (chosenIds.includes(id)) {
+      mount.appendChild(view);
+      view.classList.remove('hidden');
+    } else {
+      view.classList.add('hidden');
+      if (view.parentElement === mount) content.appendChild(view);
+    }
+  });
+  if (type === 'breakdown') {
+    if (chosenIds.includes('miner')) renderMinerBreakdown();
+    if (chosenIds.includes('mirfabd')) renderMirfaBreakdown();
+  } else {
+    if (chosenIds.includes('hosting')) renderHostingReport();
+    if (chosenIds.includes('mirfahosting')) renderMirfaHostingReport();
+  }
+}
+
 // Which view is currently showing, by checking each view container's
 // hidden state. Inventory and Mirfa Inventory share one DOM element
 // (#view-inventory), so invMirfaMode tells them apart.
 function getCurrentView() {
-  const ids = ['miner', 'monitor', 'mirfamonitor', 'hosting', 'mirfahosting', 'psu', 'apsu', 'mirfabd', 'masterbd', 'audit', 'pool', 'mirfapool', 'staff'];
+  const ids = ['dashboard', 'miner', 'monitor', 'mirfamonitor', 'hosting', 'mirfahosting', 'psu', 'apsu', 'mirfabd', 'masterbd', 'audit', 'pool', 'mirfapool', 'staff'];
   for (const id of ids) {
     const el = document.getElementById(`view-${id}`);
     if (el && !el.classList.contains('hidden')) return id;
@@ -8099,20 +9044,46 @@ function onSiteDropdownChange(site) {
 
 const MIRFA_SITE_VIEWS = ['mirfa', 'mirfabd', 'mirfahosting', 'mirfapool', 'mirfamonitor'];
 
+function updateSidebarStatusCards(view) {
+  const isPsu = view === 'psu';
+  const isApsu = view === 'apsu';
+  const isMirfa = MIRFA_SITE_VIEWS.includes(view);
+  const madzMiner = document.getElementById('sidebarMinerCardsMadz');
+  const mirfaMiner = document.getElementById('sidebarMinerCardsMirfa');
+  const psuCards = document.getElementById('psuSidebarBreakdown');
+  const apsuCards = document.getElementById('apsuSidebarBreakdown');
+  if (madzMiner) madzMiner.style.display = !isPsu && !isApsu && !isMirfa ? 'contents' : 'none';
+  if (mirfaMiner) mirfaMiner.style.display = !isPsu && !isApsu && isMirfa ? 'contents' : 'none';
+  if (psuCards) { psuCards.classList.toggle('active', isPsu); psuCards.style.display = isPsu ? 'flex' : 'none'; }
+  if (apsuCards) { apsuCards.classList.toggle('active', isApsu); apsuCards.style.display = isApsu ? 'flex' : 'none'; }
+}
+let mobileTableZoom = 1;
+
+function adjustTableZoom(change) {
+  mobileTableZoom = Math.min(1.5, Math.max(0.7, Math.round((mobileTableZoom + change) * 10) / 10));
+  document.documentElement.style.setProperty('--mobile-table-zoom', mobileTableZoom.toFixed(1));
+  const label = document.getElementById('mobileTableZoomLabel');
+  if (label) label.textContent = `${Math.round(mobileTableZoom * 100)}%`;
+}
+
 function switchView(view) {
+  restoreDashboardReportViews();
   // Keep the sidebar dropdown/visible nav block in sync even when a
   // Mirfa or madZ view is reached some other way than the sidebar
   // itself (e.g. a link from Master Breakdown) — otherwise you could
   // land on a page whose own nav item is hidden behind the wrong
   // dropdown selection.
   setSidebarSite(MIRFA_SITE_VIEWS.includes(view) ? 'mirfa' : 'madz');
-  ['miner','monitor','mirfamonitor','hosting','mirfahosting','psu','apsu','mirfabd','masterbd','audit','pool','mirfapool','staff'].forEach(v => {
+  updateSidebarStatusCards(view);
+  ['dashboard','miner','monitor','mirfamonitor','hosting','mirfahosting','psu','apsu','mirfabd','masterbd','audit','pool','mirfapool','staff'].forEach(v => {
     document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
     const nav = document.getElementById(`nav-${v}`);
     if (nav) nav.classList.toggle('active', v === view);
   });
   const invVisible = view === 'inventory' || view === 'mirfa';
   document.getElementById('view-inventory').classList.toggle('hidden', !invVisible);
+  const tableViews = ['dashboard','inventory','mirfa','miner','mirfabd','masterbd','monitor','mirfamonitor','hosting','mirfahosting','psu','apsu','audit','pool','mirfapool','staff'];
+  document.getElementById('mobileTableZoom')?.classList.toggle('hidden', !tableViews.includes(view));
   setInvMode(view === 'mirfa');
   const navInv = document.getElementById('nav-inventory');
   if (navInv) navInv.classList.toggle('active', view === 'inventory');
@@ -8125,6 +9096,7 @@ function switchView(view) {
   else if (view === 'mirfamonitor') { openMirfaMinerMonitor(); startMirfaMonitorTimer(); stopPoolTimer(); stopMirfaPoolTimer(); stopMonitorTimer(); }
   else { stopPoolTimer(); stopMirfaPoolTimer(); stopMonitorTimer(); stopMirfaMonitorTimer(); }
   if (view === 'staff') loadStaffAccounts();
+  if (view === 'dashboard') renderDashboard();
   if (view === 'miner') renderMinerBreakdown();
   if (view === 'mirfabd') renderMirfaBreakdown();
   if (view === 'masterbd') renderMasterBreakdown();
@@ -8219,8 +9191,9 @@ function showAuth() {
   document.getElementById('app').classList.add('hidden');
 }
 
-function showApp() {
-  document.getElementById('authWrap').classList.add('hidden');
+function showApp({ loginTransition = false } = {}) {
+  const authWrap = document.getElementById('authWrap');
+  authWrap.classList.remove('hidden', 'login-entering');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('topbarName').textContent = currentUser.full_name || currentUser.username;
   const rb = document.getElementById('topbarRole');
@@ -8232,7 +9205,18 @@ function showApp() {
   const delBtn = document.getElementById('deleteSelectedBtn');
   if (delBtn) delBtn.style.display = currentUser.role === 'admin' ? '' : 'none';
   if (currentUser.role === 'admin') loadPendingStaffCount();
+  switchView('inventory');
   loadInventory();
+  if (loginTransition) {
+    authWrap.classList.add('login-entering');
+    clearTimeout(authWrap._loginTransitionTimer);
+    authWrap._loginTransitionTimer = setTimeout(() => {
+      authWrap.classList.add('hidden');
+      authWrap.classList.remove('login-entering');
+    }, 840);
+  } else {
+    authWrap.classList.add('hidden');
+  }
 }
 
 function logout() {
@@ -8279,7 +9263,7 @@ async function login() {
     clearLoginThrottle();
     sb.rpc('bump_own_last_login').then(() => {}, () => {});
     setUser(profile);
-    showApp();
+    showApp({ loginTransition: true });
     if (profile.force_password_change) {
       openForcedPasswordChange();
     }
