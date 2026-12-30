@@ -683,6 +683,55 @@ body.light .monitor-worker-table .share-age { color:#000; }
   #view-inventory .inventory-group-controls > * { flex:0 0 auto; }
   #view-inventory #groupByPills { flex-wrap:nowrap !important; }
 }
+
+.monitor-duration-chips {
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  overflow-x:auto;
+  padding:2px 1px 6px;
+  -webkit-overflow-scrolling:touch;
+}
+.monitor-duration-chip {
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 11px;
+  border:1px solid var(--border2);
+  border-radius:999px;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:12px;
+  line-height:1.2;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.monitor-duration-chip span {
+  display:inline-grid;
+  min-width:20px;
+  height:20px;
+  place-items:center;
+  padding:0 5px;
+  border-radius:999px;
+  background:var(--surface3);
+  font-weight:700;
+}
+.monitor-duration-chip:hover { border-color:var(--blue); }
+.monitor-duration-chip[aria-pressed="true"] {
+  border-color:var(--blue);
+  box-shadow:0 0 0 1px var(--blue);
+  background:var(--blue-dim);
+}
+#view-inventory #invHeaderRow th[data-inv-drag-ready="1"] { cursor:grab; }
+#view-inventory #invHeaderRow th.inv-column-dragging { opacity:.45; }
+#view-inventory #invHeaderRow th.inv-column-drop-target { box-shadow:inset 3px 0 0 var(--blue); }
+@media (max-width:640px) {
+  .monitor-duration-chips { gap:6px; }
+  .monitor-duration-chip { padding:7px 9px; font-size:11px; }
+}
 </style>
 </head>
 <body>
@@ -977,7 +1026,17 @@ body.light .monitor-worker-table .share-age { color:#000; }
                 <label><input type="checkbox" data-inventory-column="10" checked onchange="setInventoryColumnVisibility(10,this.checked)"> Time</label>
                 <label><input type="checkbox" data-inventory-column="11" checked onchange="setInventoryColumnVisibility(11,this.checked)"> Actions</label>
               </div>
+              <div style="display:flex;align-items:center;gap:6px;margin:0 0 8px;">
+                <select class="filter" id="inventoryReorderSelect" aria-label="Choose a column to move" style="flex:1;min-width:0;font-size:12px;">
+                  <option value="serial">Serial</option><option value="model">Model</option><option value="location">Location</option>
+                  <option value="status">Status</option><option value="container">Container</option><option value="tank">Tank</option>
+                  <option value="position">Position</option><option value="updated">Updated By</option><option value="uploaded">Uploaded</option><option value="time">Time</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" onclick="moveInventoryColumn(-1)" title="Move selected column left" aria-label="Move selected column left">←</button>
+                <button class="btn btn-secondary btn-sm" onclick="moveInventoryColumn(1)" title="Move selected column right" aria-label="Move selected column right">→</button>
+              </div>
               <button class="btn btn-secondary btn-sm" onclick="resetInventoryColumns()" style="margin:0 0 8px;">Show all columns</button>
+              <button class="btn btn-secondary btn-sm" onclick="resetInventoryColumnOrder()" style="margin:0 0 8px;">Reset column order</button>
               <button class="btn btn-secondary btn-sm" onclick="fitTable(document.querySelector('#view-inventory table.excel-table'))" title="Auto-fit visible columns">⇔ Fit visible columns</button>
             </div>
           </details>
@@ -1019,18 +1078,18 @@ body.light .monitor-worker-table .share-age { color:#000; }
           <table class="excel-table mobile-record-table">
             <thead>
               <tr id="invHeaderRow">
-                <th style="width:40px;"><input type="checkbox" class="cb" id="selectAll" onchange="toggleSelectAll(this)"></th>
-                <th onclick="thClick('serial')" ondblclick="thDblClick('serial')" id="th-serial" title="Click sort · Double-click group">Serial <span id="sort-serial"></span></th>
-                <th onclick="thClick('model')" ondblclick="thDblClick('model')" id="th-model" title="Click sort · Double-click group">Model <span id="sort-model"></span></th>
-                <th onclick="thClick('location')" ondblclick="thDblClick('location')" id="th-location" title="Click sort · Double-click group">Location <span id="sort-location"></span></th>
-                <th onclick="thClick('status')" ondblclick="thDblClick('latest_status')" id="th-status" title="Click sort · Double-click group">Status <span id="sort-latest_status"></span></th>
-                <th onclick="thClick('container')" ondblclick="thDblClick('container')" id="th-container" title="Click sort · Double-click group">Container <span id="sort-container"></span></th>
-                <th onclick="thClick('tank')" ondblclick="thDblClick('tank')" id="th-tank" title="Click sort · Double-click group">Tank <span id="sort-tank"></span></th>
-                <th onclick="thClick('position')" ondblclick="thDblClick('position')" id="th-position" title="Click sort · Double-click group">Position <span id="sort-position"></span></th>
-                <th onclick="thClick('updated_by')" ondblclick="thDblClick('updated_by')" id="th-updated" title="Click sort · Double-click group">Updated By <span id="sort-updated_by"></span></th>
-                <th onclick="thClick('uploaded')" ondblclick="thDblClick('uploaded')" id="th-uploaded" title="Click sort · Double-click group">Uploaded <span id="sort-uploaded"></span></th>
-                <th onclick="thClick('last_updated')" ondblclick="thDblClick('last_updated')" id="th-time" title="Click sort · Double-click group">Time <span id="sort-last_updated"></span></th>
-                <th style="width:80px;">Actions</th>
+                <th data-inv-order-key="select" style="width:40px;"><input type="checkbox" class="cb" id="selectAll" onchange="toggleSelectAll(this)"></th>
+                <th data-inv-order-key="serial" data-inventory-column="1" onclick="thClick('serial')" ondblclick="thDblClick('serial')" id="th-serial" title="Click sort · Double-click group">Serial <span id="sort-serial"></span></th>
+                <th data-inv-order-key="model" data-inventory-column="2" onclick="thClick('model')" ondblclick="thDblClick('model')" id="th-model" title="Click sort · Double-click group">Model <span id="sort-model"></span></th>
+                <th data-inv-order-key="location" data-inventory-column="3" onclick="thClick('location')" ondblclick="thDblClick('location')" id="th-location" title="Click sort · Double-click group">Location <span id="sort-location"></span></th>
+                <th data-inv-order-key="status" data-inventory-column="4" onclick="thClick('status')" ondblclick="thDblClick('latest_status')" id="th-status" title="Click sort · Double-click group">Status <span id="sort-latest_status"></span></th>
+                <th data-inv-order-key="container" data-inventory-column="5" onclick="thClick('container')" ondblclick="thDblClick('container')" id="th-container" title="Click sort · Double-click group">Container <span id="sort-container"></span></th>
+                <th data-inv-order-key="tank" data-inventory-column="6" onclick="thClick('tank')" ondblclick="thDblClick('tank')" id="th-tank" title="Click sort · Double-click group">Tank <span id="sort-tank"></span></th>
+                <th data-inv-order-key="position" data-inventory-column="7" onclick="thClick('position')" ondblclick="thDblClick('position')" id="th-position" title="Click sort · Double-click group">Position <span id="sort-position"></span></th>
+                <th data-inv-order-key="updated" data-inventory-column="8" onclick="thClick('updated_by')" ondblclick="thDblClick('updated_by')" id="th-updated" title="Click sort · Double-click group">Updated By <span id="sort-updated_by"></span></th>
+                <th data-inv-order-key="uploaded" data-inventory-column="9" onclick="thClick('uploaded')" ondblclick="thDblClick('uploaded')" id="th-uploaded" title="Click sort · Double-click group">Uploaded <span id="sort-uploaded"></span></th>
+                <th data-inv-order-key="time" data-inventory-column="10" onclick="thClick('last_updated')" ondblclick="thDblClick('last_updated')" id="th-time" title="Click sort · Double-click group">Time <span id="sort-last_updated"></span></th>
+                <th data-inv-order-key="actions" data-inventory-column="11" style="width:80px;">Actions</th>
               </tr>
             </thead>
             <tbody id="tableBody">
@@ -5701,38 +5760,60 @@ function monitorStatCards(items) {
   }).join('');
 }
 
-// Duration filters use the same online status as the site overview.
+// Offline duration chips use exclusive ranges based on time since last share.
 const monitorDurationOptions = [
-  [10, '10 mins'], [20, '20 mins'], [40, '40 mins'], [45, '45 mins'],
-  [60, '1 hour'], [120, '2 hours'], [180, '3 hours']
+  ['lt10', '<10 mins'],
+  ['10to60', '10 mins–<1 hr'],
+  ['1to3', '1–<3 hrs'],
+  ['3to4', '3–<4 hrs'],
+  ['4plus', '4+ hrs']
 ];
-const monitorDurationFilters = { madz: 10, mirfa: 10 };
+const monitorDurationFilters = { madz: 'all', mirfa: 'all' };
 
 function monitorSiteWorkers(site) {
   const workers = site === 'mirfa' ? mirfaPoolWorkers : poolWorkers;
   return workers.filter(w => gridCoords(w.workerName, site));
 }
 
-function monitorMatchesDuration(w, site, minutes, now) {
-  if (!minutes) return true;
-  const online = site === 'mirfa' ? mirfaPoolOnline(w) : poolOnline(w);
+function monitorIsOffline(w) {
+  return (parseFloat(w.hashrate_5m) || 0) <= 0;
+}
+
+function monitorShareAgeMinutes(w, now = Date.now()) {
   const time = w.lastShareTime ? new Date(w.lastShareTime).getTime() : NaN;
-  return !online && Number.isFinite(time) && now - time > minutes * 60000;
+  return Number.isFinite(time) ? Math.max(0, (now - time) / 60000) : null;
+}
+
+function monitorMatchesDuration(w, key, now) {
+  if (!monitorIsOffline(w)) return false;
+  if (key === 'all') return true;
+  const age = monitorShareAgeMinutes(w, now);
+  if (age === null) return false;
+  if (key === 'lt10') return age < 10;
+  if (key === '10to60') return age >= 10 && age < 60;
+  if (key === '1to3') return age >= 60 && age < 180;
+  if (key === '3to4') return age >= 180 && age < 240;
+  if (key === '4plus') return age >= 240;
+  return false;
 }
 
 function monitorFilteredWorkers(site, now = Date.now()) {
   return monitorSiteWorkers(site).filter(w =>
-    monitorMatchesDuration(w, site, monitorDurationFilters[site], now));
+    monitorMatchesDuration(w, monitorDurationFilters[site], now));
 }
 
-function setMonitorDurationFilter(site, minutes) {
+function setMonitorDurationFilter(site, key) {
   if (!Object.prototype.hasOwnProperty.call(monitorDurationFilters, site) ||
-      (minutes !== 0 && !monitorDurationOptions.some(([m]) => m === minutes))) return;
-  monitorDurationFilters[site] = minutes;
+      (key !== 'all' && !monitorDurationOptions.some(([option]) => option === key))) return;
+  monitorDurationFilters[site] = key;
   if (site === 'mirfa') {
+    mirfaMonitorSortCol = null;
+    mirfaMonitorSortDir = 'asc';
     mirfaMonitorView = 'offline';
     renderMirfaMinerMonitor();
   } else {
+    monitorSortCol = null;
+    monitorSortDir = 'asc';
     monitorView = 'offline';
     renderMinerMonitor();
   }
@@ -5741,17 +5822,13 @@ function setMonitorDurationFilter(site, minutes) {
 function monitorDurationCards(site, active = false) {
   const workers = monitorSiteWorkers(site);
   const now = Date.now();
-  return [[0, 'All Workers'], ...monitorDurationOptions].map(([minutes, label]) => {
-    const count = minutes === 0 ? workers.length :
-      workers.filter(w => monitorMatchesDuration(w, site, minutes, now)).length;
-    const color = minutes === 0 ? 'var(--muted)' : minutes >= 60 ? 'var(--red)' :
-      minutes >= 40 ? '#f97316' : 'var(--amber)';
-    const selected = active && monitorDurationFilters[site] === minutes;
-    const title = minutes === 0 ? label : 'Offline > ' + label;
-    return `<button type="button" class="stat-card clickable" aria-pressed="${selected}" onclick="setMonitorDurationFilter('${site}',${minutes})" style="cursor:pointer;text-align:left;${selected ? 'border:2px solid var(--blue);' : ''}">
-      <div class="stat-val" style="color:${color};">${count}</div><div class="stat-lab">${title} ›</div>
-    </button>`;
+  const options = [['all', 'All Offlines'], ...monitorDurationOptions];
+  const chips = options.map(([key, label]) => {
+    const count = workers.filter(w => monitorMatchesDuration(w, key, now)).length;
+    const selected = active && monitorDurationFilters[site] === key;
+    return `<button type="button" class="monitor-duration-chip" aria-pressed="${selected}" onclick="setMonitorDurationFilter('${site}','${key}')">${label}<span>${count}</span></button>`;
   }).join('');
+  return `<div class="monitor-duration-chips" aria-label="Filter offline miners by duration">${chips}</div>`;
 }
 
 function monitorCellHtml(p, st, w) {
@@ -5837,15 +5914,25 @@ function renderMinerMonitor() {
         location: `${c}.${t}.${p}`,
         hashrate: parseFloat(w.hashrate_15m) || 0,
         reject: w.reject15mPercent != null ? w.reject15mPercent : -1,
-        lastshare: w.lastShareTime ? new Date(w.lastShareTime).getTime() : 0
+        lastshare: w.lastShareTime ? new Date(w.lastShareTime).getTime() : NaN
       };
     });
     if (monitorSortCol) {
       const dir = monitorSortDir === 'asc' ? 1 : -1;
       withSort.sort((a, b) => {
         const av = a[monitorSortCol], bv = b[monitorSortCol];
-        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+        if (monitorSortCol === 'lastshare') {
+          const aValid = Number.isFinite(av), bValid = Number.isFinite(bv);
+          if (aValid !== bValid) return aValid ? -1 : 1;
+        }
+        if (typeof av === 'number' && typeof bv === 'number' && Number.isFinite(av) && Number.isFinite(bv)) return (av - bv) * dir;
         return String(av).localeCompare(String(bv), undefined, { numeric: true }) * dir;
+      });
+    } else {
+      withSort.sort((a, b) => {
+        const av = Number.isFinite(a.lastshare) ? a.lastshare : Infinity;
+        const bv = Number.isFinite(b.lastshare) ? b.lastshare : Infinity;
+        return av - bv;
       });
     }
     const arrow = col => monitorSortCol === col ? (monitorSortDir === 'asc' ? ' ↑' : ' ↓') : '';
@@ -5893,9 +5980,9 @@ function renderMinerMonitor() {
   statsEl.insertAdjacentHTML('beforeend', monitorDurationCards('madz'));
 }
 
-function timeSinceLastShareHtml(timestamp, now = Date.now()) {
+function timeSinceLastShareText(timestamp, now = Date.now()) {
   const time = timestamp ? new Date(timestamp).getTime() : NaN;
-  if (!Number.isFinite(time)) return '<span class="share-age">Unknown</span>';
+  if (!Number.isFinite(time)) return 'Unknown';
   const minutes = Math.floor(Math.max(0, now - time) / 60000);
   const days = Math.floor(minutes / 1440);
   const hours = Math.floor((minutes % 1440) / 60);
@@ -5904,7 +5991,11 @@ function timeSinceLastShareHtml(timestamp, now = Date.now()) {
   if (days) parts.push(`${days}d`);
   if (hours) parts.push(`${hours}h`);
   if (mins || !parts.length) parts.push(`${mins} min`);
-  return `<span class="share-age">${parts.join(' ')}</span>`;
+  return parts.join(' ');
+}
+
+function timeSinceLastShareHtml(timestamp, now = Date.now()) {
+  return `<span class="share-age">${timeSinceLastShareText(timestamp, now)}</span>`;
 }
 
 function computeAllContainerStats(wmap) {
@@ -6062,7 +6153,7 @@ function backMinerMonitor() {
 }
 
 function showOfflineIPs() {
-  setMonitorDurationFilter('madz', 10);
+  setMonitorDurationFilter('madz', 'all');
 }
 
 function exportOfflineIPs() {
@@ -6075,7 +6166,8 @@ function exportOfflineIPs() {
     'Hashrate 1h': w.hashrate_1h,
     'Reject 15m %': w.reject15mPercent,
     'Stale 15m %': w.stale15mPercent,
-    'Last Share': w.lastShareTime ? new Date(w.lastShareTime).toLocaleString() : ''
+    'Last Share': w.lastShareTime ? new Date(w.lastShareTime).toLocaleString() : '',
+    'Time Since Last Share': timeSinceLastShareText(w.lastShareTime)
   }));
   const ws = XLSX.utils.json_to_sheet(rows);
   const wb = XLSX.utils.book_new();
@@ -6232,15 +6324,25 @@ function renderMirfaMinerMonitor() {
         location: `${c}.${t}.${p}`,
         hashrate: parseFloat(w.hashrate_15m) || 0,
         reject: w.reject15mPercent != null ? w.reject15mPercent : -1,
-        lastshare: w.lastShareTime ? new Date(w.lastShareTime).getTime() : 0
+        lastshare: w.lastShareTime ? new Date(w.lastShareTime).getTime() : NaN
       };
     });
     if (mirfaMonitorSortCol) {
       const dir = mirfaMonitorSortDir === 'asc' ? 1 : -1;
       withSort.sort((a, b) => {
         const av = a[mirfaMonitorSortCol], bv = b[mirfaMonitorSortCol];
-        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+        if (mirfaMonitorSortCol === 'lastshare') {
+          const aValid = Number.isFinite(av), bValid = Number.isFinite(bv);
+          if (aValid !== bValid) return aValid ? -1 : 1;
+        }
+        if (typeof av === 'number' && typeof bv === 'number' && Number.isFinite(av) && Number.isFinite(bv)) return (av - bv) * dir;
         return String(av).localeCompare(String(bv), undefined, { numeric: true }) * dir;
+      });
+    } else {
+      withSort.sort((a, b) => {
+        const av = Number.isFinite(a.lastshare) ? a.lastshare : Infinity;
+        const bv = Number.isFinite(b.lastshare) ? b.lastshare : Infinity;
+        return av - bv;
       });
     }
     const arrow = col => mirfaMonitorSortCol === col ? (mirfaMonitorSortDir === 'asc' ? ' ↑' : ' ↓') : '';
@@ -6303,7 +6405,7 @@ function backMirfaMinerMonitor() {
 }
 
 function showMirfaOfflineIPs() {
-  setMonitorDurationFilter('mirfa', 10);
+  setMonitorDurationFilter('mirfa', 'all');
 }
 
 function exportMirfaOfflineIPs() {
@@ -6316,7 +6418,8 @@ function exportMirfaOfflineIPs() {
     'Hashrate 1h': w.hashrate_1h,
     'Reject 15m %': w.reject15mPercent,
     'Stale 15m %': w.stale15mPercent,
-    'Last Share': w.lastShareTime ? new Date(w.lastShareTime).toLocaleString() : ''
+    'Last Share': w.lastShareTime ? new Date(w.lastShareTime).toLocaleString() : '',
+    'Time Since Last Share': timeSinceLastShareText(w.lastShareTime)
   }));
   const ws = XLSX.utils.json_to_sheet(rows);
   const wb = XLSX.utils.book_new();
@@ -6614,11 +6717,153 @@ window.addEventListener('resize', () => {
   mobileTableLabelMode = nowMobile;
 });
 
+const inventoryOrderDefault = ['select', 'serial', 'model', 'location', 'status', 'container', 'tank', 'position', 'updated', 'uploaded', 'time', 'actions'];
+const inventoryIndexByOrderKey = {
+  serial: 1, model: 2, location: 3, status: 4, container: 5, tank: 6,
+  position: 7, updated: 8, uploaded: 9, time: 10, actions: 11
+};
+
+function inventoryColumnOrderStorageKey() {
+  const userId = currentUser && currentUser.id ? currentUser.id : 'guest';
+  return 'inventoryColumnOrder:' + userId;
+}
+
+function getInventoryColumnOrder() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(inventoryColumnOrderStorageKey()) || 'null');
+    if (!Array.isArray(saved)) return inventoryOrderDefault.slice();
+    const order = saved.filter(key => inventoryOrderDefault.includes(key));
+    inventoryOrderDefault.forEach(key => { if (!order.includes(key)) order.push(key); });
+    return order;
+  } catch (e) {
+    return inventoryOrderDefault.slice();
+  }
+}
+
+function reorderInventoryRow(row, order) {
+  const sourceOrder = row.dataset.invColumnOrder
+    ? row.dataset.invColumnOrder.split(',')
+    : inventoryOrderDefault;
+  if (sourceOrder.join(',') === order.join(',')) {
+    row.dataset.invColumnOrder = order.join(',');
+    return;
+  }
+  const cellByKey = new Map(Array.from(row.cells).map((cell, index) => [sourceOrder[index], cell]));
+  order.forEach(key => {
+    const cell = cellByKey.get(key);
+    if (cell) row.appendChild(cell);
+  });
+  row.dataset.invColumnOrder = order.join(',');
+}
+
+function applyInventoryColumnOrder(table) {
+  if (!table || !table.tHead || !table.tHead.rows.length) return;
+  const order = getInventoryColumnOrder();
+  const headerRow = table.tHead.rows[0];
+  const colgroup = table.querySelector('colgroup');
+  if (colgroup) {
+    const beforeMoveKeys = Array.from(headerRow.cells, th => th.dataset.invOrderKey);
+    Array.from(colgroup.children).forEach((col, index) => {
+      if (!col.dataset.invOrderKey) col.dataset.invOrderKey = beforeMoveKeys[index] || '';
+      const originalIndex = inventoryIndexByOrderKey[col.dataset.invOrderKey];
+      if (originalIndex) col.dataset.inventoryColumn = String(originalIndex);
+    });
+  }
+  const headerByKey = new Map(Array.from(headerRow.cells).map(th => [th.dataset.invOrderKey, th]));
+  order.forEach(key => {
+    const th = headerByKey.get(key);
+    if (th) headerRow.appendChild(th);
+  });
+  table.querySelectorAll('tbody tr').forEach(row => {
+    if (row.classList.contains('group-row') || row.classList.contains('subgroup-row') ||
+        (row.cells.length === 1 && row.cells[0].colSpan > 1)) return;
+    reorderInventoryRow(row, order);
+  });
+  if (colgroup) {
+    const colByKey = new Map(Array.from(colgroup.children).map(col => [col.dataset.invOrderKey, col]));
+    order.forEach(key => { const col = colByKey.get(key); if (col) colgroup.appendChild(col); });
+  }
+  attachInventoryColumnDrag(table);
+}
+
+function saveInventoryColumnOrder(order) {
+  try {
+    localStorage.setItem(inventoryColumnOrderStorageKey(), JSON.stringify(order));
+  } catch (e) {}
+}
+
+function moveInventoryColumn(direction) {
+  const selector = document.getElementById('inventoryReorderSelect');
+  if (!selector) return;
+  const order = getInventoryColumnOrder();
+  const index = order.indexOf(selector.value);
+  const nextIndex = index + direction;
+  if (index < 1 || nextIndex < 1 || nextIndex >= order.length - 1) return;
+  order.splice(nextIndex, 0, order.splice(index, 1)[0]);
+  saveInventoryColumnOrder(order);
+  applyInventoryColumnVisibility();
+}
+
+function resetInventoryColumnOrder() {
+  try { localStorage.removeItem(inventoryColumnOrderStorageKey()); } catch (e) {}
+  applyInventoryColumnVisibility();
+}
+
+function attachInventoryColumnDrag(table) {
+  const headerRow = table && table.tHead && table.tHead.rows[0];
+  if (!headerRow) return;
+  Array.from(headerRow.cells).forEach(th => {
+    const key = th.dataset.invOrderKey;
+    if (!key || key === 'select' || key === 'actions' || th.dataset.invDragReady) return;
+    th.dataset.invDragReady = '1';
+    th.draggable = true;
+    th.title = (th.title ? th.title + ' · ' : '') + 'Drag to reorder';
+    th.addEventListener('dragstart', event => {
+      if (event.target.closest('.resize-grip')) {
+        event.preventDefault();
+        return;
+      }
+      table.dataset.invDraggingKey = th.dataset.invOrderKey;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', th.dataset.invOrderKey);
+      th.classList.add('inv-column-dragging');
+    });
+    th.addEventListener('dragend', () => {
+      delete table.dataset.invDraggingKey;
+      table.querySelectorAll('.inv-column-drop-target, .inv-column-dragging').forEach(el =>
+        el.classList.remove('inv-column-drop-target', 'inv-column-dragging'));
+    });
+    th.addEventListener('dragover', event => {
+      if (!table.dataset.invDraggingKey || table.dataset.invDraggingKey === th.dataset.invOrderKey) return;
+      event.preventDefault();
+      th.classList.add('inv-column-drop-target');
+      event.dataTransfer.dropEffect = 'move';
+    });
+    th.addEventListener('dragleave', () => th.classList.remove('inv-column-drop-target'));
+    th.addEventListener('drop', event => {
+      event.preventDefault();
+      th.classList.remove('inv-column-drop-target');
+      const from = table.dataset.invDraggingKey || event.dataTransfer.getData('text/plain');
+      const to = th.dataset.invOrderKey;
+      if (!from || !to || from === to || from === 'select' || from === 'actions' ||
+          to === 'select' || to === 'actions') return;
+      const order = getInventoryColumnOrder();
+      const fromIndex = order.indexOf(from), toIndex = order.indexOf(to);
+      if (fromIndex < 0 || toIndex < 0) return;
+      order.splice(toIndex, 0, order.splice(fromIndex, 1)[0]);
+      saveInventoryColumnOrder(order);
+      applyInventoryColumnVisibility();
+    });
+  });
+}
+
 function applyInventoryColumnVisibility() {
   const table = document.querySelector('#view-inventory table.excel-table');
   if (!table) return;
+  applyInventoryColumnOrder(table);
   applyMobileTableLabels(table);
   const visibleCount = 12 - hiddenInventoryColumns.size;
+  const currentOrder = getInventoryColumnOrder();
   Array.from(table.rows).forEach(row => {
     if (row.cells.length === 1 && row.cells[0].colSpan > 1) {
       const cell = row.cells[0];
@@ -6627,17 +6872,18 @@ function applyInventoryColumnVisibility() {
       cell.colSpan = original === 12 ? visibleCount : original;
       return;
     }
-    inventoryColumnIndexes.forEach(index => {
-      const cell = row.cells[index];
-      if (cell) cell.style.display = hiddenInventoryColumns.has(index) ? 'none' : '';
+    Array.from(row.cells).forEach((cell, cellIndex) => {
+      const key = currentOrder[cellIndex];
+      const index = inventoryIndexByOrderKey[key];
+      if (index) cell.style.display = hiddenInventoryColumns.has(index) ? 'none' : '';
     });
   });
   const colgroup = table.querySelector('colgroup');
-  if (colgroup) inventoryColumnIndexes.forEach(index => {
-    const col = colgroup.children[index];
-    if (col) col.style.display = hiddenInventoryColumns.has(index) ? 'none' : '';
+  if (colgroup) Array.from(colgroup.children).forEach(col => {
+    const index = Number(col.dataset.inventoryColumn);
+    if (index) col.style.display = hiddenInventoryColumns.has(index) ? 'none' : '';
   });
-  document.querySelectorAll('[data-inventory-column]').forEach(input => {
+  document.querySelectorAll('input[data-inventory-column]').forEach(input => {
     input.checked = !hiddenInventoryColumns.has(Number(input.dataset.inventoryColumn));
   });
   scheduleFitTable(table);
@@ -6961,7 +7207,7 @@ function initResizable(table) {
     grip.addEventListener('mousedown', e => {
       e.preventDefault();
       e.stopPropagation();
-      state.i = i;
+      state.i = Array.from(table.querySelectorAll('th')).indexOf(th);
       state.startX = e.clientX;
       state.startW = th.offsetWidth;
       document.body.classList.add('resizing');
